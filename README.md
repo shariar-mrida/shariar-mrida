@@ -23,6 +23,7 @@
     <a href="mailto:shariarmrida03@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
   </p>
   <p>
+    <a href="https://nsusc.acm.org/members/2421566/"><img src="https://img.shields.io/badge/NSU%20ACM%20SC-0085CA?style=for-the-badge&logo=acm&logoColor=white" alt="NSU ACM SC" /></a>
     <a href="https://www.facebook.com/shariar.mrida"><img src="https://img.shields.io/badge/Facebook-1877F2?style=for-the-badge&logo=facebook&logoColor=white" alt="Facebook" /></a>
     <a href="https://www.instagram.com/shariar.mrida?igsh=MTc3YnAwaTBkbXp4ag=="><img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram" /></a>
     <a href="https://x.com/Shariar_Mrida?t=xnHFLkSDeMXEFhHyd4y8Fg&s=09"><img src="https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white" alt="X" /></a>
@@ -99,8 +100,8 @@
   <table>
     <tr>
       <td width="50%" valign="top">
-        <img src="./NSU_ACM_SC.png" width="46" align="left" alt="NSU ACM Student Chapter" />
-        &nbsp;<b>NSU ACM Student Chapter</b><br/>
+        <a href="https://nsusc.acm.org/members/2421566/"><img src="./NSU_ACM_SC.png" width="46" align="left" alt="NSU ACM Student Chapter" /></a>
+        &nbsp;<a href="https://nsusc.acm.org/members/2421566/"><b>NSU ACM Student Chapter</b></a><br/>
         &nbsp;<img src="https://img.shields.io/badge/2025_--_Present-0EA5E9?style=flat-square" alt="2025 - Present" />
         <img src="https://img.shields.io/badge/Leadership-1E3A8A?style=flat-square" alt="Leadership" />
         <br/><br/>
