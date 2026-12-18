@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" width="900" height="220" role="img" aria-label="Engineering Activity Pulse">
+  <defs>
+    <!-- Soft Area Fills -->
+    <linearGradient id="limeArea" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#a3e635" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#a3e635" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="orangeArea" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fb923c" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#fb923c" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="limeStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="50%" stop-color="#a3e635" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+
+    <linearGradient id="orangeStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fb7185" />
+      <stop offset="50%" stop-color="#fb923c" />
+      <stop offset="100%" stop-color="#facc15" />
+    </linearGradient>
+
+    <linearGradient id="violetStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#818cf8" />
+      <stop offset="50%" stop-color="#a78bfa" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+
+    <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Reusable Motion Paths -->
+    <path id="pathLime" d="M 30 165 C 85 160, 110 95, 165 110 C 220 125, 250 58, 310 72 C 370 86, 405 130, 460 92 C 515 54, 560 40, 620 68 C 680 96, 725 42, 785 55 C 825 64, 850 38, 875 44" />
+    <path id="pathOrange" d="M 30 178 C 90 140, 130 155, 195 122 C 260 89, 295 138, 360 105 C 425 72, 470 118, 535 88 C 600 58, 650 108, 715 76 C 780 44, 830 82, 875 62" />
+    <path id="pathViolet" d="M 30 185 C 100 175, 150 132, 225 148 C 300 164, 345 112, 420 126 C 495 140, 550 88, 635 112 C 720 136, 780 92, 875 98" />
+  </defs>
+
+  <style>
+    .hdr {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      fill: #f8fafc;
+    }
+    .leg {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      fill: #cbd5e1;
+    }
+    .live {
+      font-family: 'Fira Code', Consolas, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      fill: #a3e635;
+    }
+
+    .draw-lime {
+      stroke-dasharray: 1200;
+      stroke-dashoffset: 1200;
+      animation: drawLine 3.2s ease-out forwards;
+    }
+    .draw-orange {
+      stroke-dasharray: 1200;
+      stroke-dashoffset: 1200;
+      animation: drawLine 3.6s ease-out 0.3s forwards;
+    }
+    .draw-violet {
+      stroke-dasharray: 1200;
+      stroke-dashoffset: 1200;
+      animation: drawLine 4s ease-out 0.6s forwards;
+    }
+    @keyframes drawLine {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .pulse-dot {
+      animation: pulseGlow 1.6s ease-in-out infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: 0.3; }
+    }
+
+    .node-pulse {
+      animation: nodeBeat 2.8s ease-in-out infinite;
+    }
+    @keyframes nodeBeat {
+      0%, 100% { r: 3.5; opacity: 0.9; }
+      50%      { r: 5.5; opacity: 1; }
+    }
+
+    .scan-bar {
+      animation: sweepBar 7s linear infinite;
+    }
+    @keyframes sweepBar {
+      0%   { transform: translateX(30px); opacity: 0; }
+      10%  { opacity: 0.65; }
+      90%  { opacity: 0.65; }
+      100% { transform: translateX(875px); opacity: 0; }
+    }
+  </style>
+
+  <!-- Header Row -->
+  <text x="30" y="22" class="hdr">ACTIVITY PULSE</text>
+
+  <!-- Minimal Legend -->
+  <circle cx="215" cy="18" r="4" fill="#a3e635" />
+  <text x="225" y="22" class="leg">Full-Stack &amp; Cloud</text>
+
+  <circle cx="358" cy="18" r="4" fill="#fb923c" />
+  <text x="368" y="22" class="leg">AI / ML</text>
+
+  <circle cx="436" cy="18" r="4" fill="#a78bfa" />
+  <text x="446" y="22" class="leg">Embedded &amp; Robotics</text>
+
+  <!-- Live Active Indicator -->
+  <circle cx="810" cy="18" r="4" fill="#a3e635" class="pulse-dot" filter="url(#neonGlow)" />
+  <text x="822" y="22" class="live">ACTIVE</text>
+
+  <!-- Subtle Vertical Dashed Gridlines -->
+  <g stroke="#262626" stroke-width="1" stroke-dasharray="3 5">
+    <line x1="120" y1="36" x2="120" y2="198" />
+    <line x1="225" y1="36" x2="225" y2="198" />
+    <line x1="330" y1="36" x2="330" y2="198" />
+    <line x1="435" y1="36" x2="435" y2="198" />
+    <line x1="540" y1="36" x2="540" y2="198" />
+    <line x1="645" y1="36" x2="645" y2="198" />
+    <line x1="750" y1="36" x2="750" y2="198" />
+    <line x1="855" y1="36" x2="855" y2="198" />
+  </g>
+
+  <!-- Subtle Horizontal Baseline -->
+  <line x1="30" y1="198" x2="875" y2="198" stroke="#333333" stroke-width="1" />
+
+  <!-- Sweeping Telemetry Scan Line -->
+  <line x1="0" y1="36" x2="0" y2="198" stroke="#ffffff" stroke-width="1" stroke-dasharray="2 3" class="scan-bar" />
+
+  <!-- Gradient Area Fills -->
+  <path d="M 30 165 C 85 160, 110 95, 165 110 C 220 125, 250 58, 310 72 C 370 86, 405 130, 460 92 C 515 54, 560 40, 620 68 C 680 96, 725 42, 785 55 C 825 64, 850 38, 875 44 L 875 198 L 30 198 Z" fill="url(#limeArea)" />
+  <path d="M 30 178 C 90 140, 130 155, 195 122 C 260 89, 295 138, 360 105 C 425 72, 470 118, 535 88 C 600 58, 650 108, 715 76 C 780 44, 830 82, 875 62 L 875 198 L 30 198 Z" fill="url(#orangeArea)" />
+
+  <!-- Animated Curves -->
+  <use href="#pathViolet" fill="none" stroke="url(#violetStroke)" stroke-width="2" stroke-linecap="round" opacity="0.85" class="draw-violet" />
+  <use href="#pathOrange" fill="none" stroke="url(#orangeStroke)" stroke-width="2.5" stroke-linecap="round" filter="url(#neonGlow)" class="draw-orange" />
+  <use href="#pathLime" fill="none" stroke="url(#limeStroke)" stroke-width="3" stroke-linecap="round" filter="url(#neonGlow)" class="draw-lime" />
+
+  <!-- Highlighted Peak Nodes -->
+  <circle cx="310" cy="72" r="4" fill="#a3e635" filter="url(#neonGlow)" class="node-pulse" />
+  <circle cx="620" cy="68" r="4" fill="#38bdf8" filter="url(#neonGlow)" class="node-pulse" />
+  <circle cx="785" cy="55" r="4" fill="#a3e635" filter="url(#neonGlow)" class="node-pulse" />
+  <circle cx="535" cy="88" r="3.5" fill="#fb923c" filter="url(#neonGlow)" />
+  <circle cx="715" cy="76" r="3.5" fill="#fb923c" filter="url(#neonGlow)" />
+
+  <!-- Traveling Glowing Pulse Orbs -->
+  <circle r="5" fill="#ffffff" filter="url(#neonGlow)">
+    <animateMotion dur="5s" repeatCount="indefinite">
+      <mpath href="#pathLime" />
+    </animateMotion>
+  </circle>
+  <circle r="4" fill="#fb923c" filter="url(#neonGlow)">
+    <animateMotion dur="6.2s" repeatCount="indefinite">
+      <mpath href="#pathOrange" />
+    </animateMotion>
+  </circle>
+  <circle r="3.5" fill="#a78bfa" filter="url(#neonGlow)">
+    <animateMotion dur="7.5s" repeatCount="indefinite">
+      <mpath href="#pathViolet" />
+    </animateMotion>
+  </circle>
+</svg>

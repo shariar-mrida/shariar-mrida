@@ -1,0 +1,329 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" width="920" height="340" role="img" aria-label="3D Isometric Contribution Graph">
+  <style>
+    .bar {
+      animation: rise 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transform-box: fill-box;
+      transform-origin: bottom center;
+    }
+    @keyframes rise {
+      0%   { opacity: 0; transform: translateY(28px) scaleY(0.15); }
+      100% { opacity: 1; transform: translateY(0) scaleY(1); }
+    }
+    .b1 { animation-delay: 0.05s; }
+    .b2 { animation-delay: 0.12s; }
+    .b3 { animation-delay: 0.20s; }
+    .b4 { animation-delay: 0.28s; }
+    .b5 { animation-delay: 0.36s; }
+    .b6 { animation-delay: 0.44s; }
+    .b7 { animation-delay: 0.52s; }
+    .b8 { animation-delay: 0.60s; }
+    .b9 { animation-delay: 0.68s; }
+    .b10 { animation-delay: 0.76s; }
+  </style>
+
+  <!-- Isometric 3D Base Platform -->
+  <polygon points="80,140 720,300 840,255 200,95" fill="#161b22" stroke="#30363d" stroke-width="1" />
+  <polygon points="80,140 720,300 720,310 80,150" fill="#0d1117" />
+  <polygon points="720,300 840,255 840,265 720,310" fill="#21262d" />
+
+  <!-- 3D Isometric Contribution Bars (Back-to-Front Painter's Order) -->
+  <!-- Row A (Back) -->
+  <g class="bar b1">
+    <!-- x=188, y=104, h=52 -->
+    <polygon points="188,52 204,46 220,50 204,56" fill="#40c463" />
+    <polygon points="188,52 204,56 204,108 188,104" fill="#30a14e" />
+    <polygon points="204,56 220,50 220,102 204,108" fill="#216e39" />
+  </g>
+  <g class="bar b2">
+    <!-- x=224, y=113, h=86 -->
+    <polygon points="224,27 240,21 256,25 240,31" fill="#216e39" />
+    <polygon points="224,27 240,31 240,117 224,113" fill="#19552c" />
+    <polygon points="240,31 256,25 256,111 240,117" fill="#0e4429" />
+  </g>
+  <g class="bar b2">
+    <!-- x=260, y=122, h=42 -->
+    <polygon points="260,80 276,74 292,78 276,84" fill="#9be9a8" />
+    <polygon points="260,80 276,84 276,126 260,122" fill="#40c463" />
+    <polygon points="276,84 292,78 292,120 276,126" fill="#30a14e" />
+  </g>
+  <g class="bar b3">
+    <!-- x=296, y=131, h=64 -->
+    <polygon points="296,67 312,61 328,65 312,71" fill="#30a14e" />
+    <polygon points="296,67 312,71 312,135 296,131" fill="#216e39" />
+    <polygon points="312,71 328,65 328,129 312,135" fill="#0e4429" />
+  </g>
+  <g class="bar b4">
+    <!-- x=332, y=140, h=30 -->
+    <polygon points="332,110 348,104 364,108 348,114" fill="#9be9a8" />
+    <polygon points="332,110 348,114 348,144 332,140" fill="#40c463" />
+    <polygon points="348,114 364,108 364,138 348,144" fill="#30a14e" />
+  </g>
+  <g class="bar b4">
+    <!-- x=368, y=149, h=50 -->
+    <polygon points="368,99 384,93 400,97 384,103" fill="#40c463" />
+    <polygon points="368,99 384,103 384,153 368,149" fill="#30a14e" />
+    <polygon points="384,103 400,97 400,147 384,153" fill="#216e39" />
+  </g>
+  <g class="bar b5">
+    <!-- x=404, y=158, h=72 -->
+    <polygon points="404,86 420,80 436,84 420,90" fill="#30a14e" />
+    <polygon points="404,86 420,90 420,162 404,158" fill="#216e39" />
+    <polygon points="420,90 436,84 436,156 420,162" fill="#0e4429" />
+  </g>
+  <g class="bar b6">
+    <!-- x=440, y=167, h=36 -->
+    <polygon points="440,131 456,125 472,129 456,135" fill="#9be9a8" />
+    <polygon points="440,131 456,135 456,171 440,167" fill="#40c463" />
+    <polygon points="456,135 472,129 472,165 456,171" fill="#30a14e" />
+  </g>
+  <g class="bar b6">
+    <!-- x=476, y=176, h=58 -->
+    <polygon points="476,118 492,112 508,116 492,122" fill="#40c463" />
+    <polygon points="476,118 492,122 492,180 476,176" fill="#30a14e" />
+    <polygon points="492,122 508,116 508,174 492,180" fill="#216e39" />
+  </g>
+  <g class="bar b7">
+    <!-- x=512, y=185, h=104 (Peak) -->
+    <polygon points="512,81 528,75 544,79 528,85" fill="#216e39" />
+    <polygon points="512,81 528,85 528,189 512,185" fill="#19552c" />
+    <polygon points="528,85 544,79 544,183 528,189" fill="#0e4429" />
+  </g>
+  <g class="bar b8">
+    <!-- x=548, y=194, h=62 -->
+    <polygon points="548,132 564,126 580,130 564,136" fill="#30a14e" />
+    <polygon points="548,132 564,136 564,198 548,194" fill="#216e39" />
+    <polygon points="564,136 580,130 580,192 564,198" fill="#0e4429" />
+  </g>
+  <g class="bar b8">
+    <!-- x=584, y=203, h=44 -->
+    <polygon points="584,159 600,153 616,157 600,163" fill="#40c463" />
+    <polygon points="584,159 600,163 600,207 584,203" fill="#30a14e" />
+    <polygon points="600,163 616,157 616,201 600,207" fill="#216e39" />
+  </g>
+  <g class="bar b9">
+    <!-- x=620, y=212, h=78 -->
+    <polygon points="620,134 636,128 652,132 636,138" fill="#216e39" />
+    <polygon points="620,134 636,138 636,216 620,212" fill="#19552c" />
+    <polygon points="636,138 652,132 652,210 636,216" fill="#0e4429" />
+  </g>
+  <g class="bar b9">
+    <!-- x=656, y=221, h=52 -->
+    <polygon points="656,169 672,163 688,167 672,173" fill="#40c463" />
+    <polygon points="656,169 672,173 672,225 656,221" fill="#30a14e" />
+    <polygon points="672,173 688,167 688,219 672,225" fill="#216e39" />
+  </g>
+  <g class="bar b10">
+    <!-- x=692, y=230, h=66 -->
+    <polygon points="692,164 708,158 724,162 708,168" fill="#30a14e" />
+    <polygon points="692,164 708,168 708,234 692,230" fill="#216e39" />
+    <polygon points="708,168 724,162 724,228 708,234" fill="#0e4429" />
+  </g>
+  <g class="bar b10">
+    <!-- x=728, y=239, h=46 -->
+    <polygon points="728,193 744,187 760,191 744,197" fill="#9be9a8" />
+    <polygon points="728,193 744,197 744,243 728,239" fill="#40c463" />
+    <polygon points="744,197 760,191 760,237 744,243" fill="#30a14e" />
+  </g>
+
+  <!-- Row B (Middle) -->
+  <g class="bar b1">
+    <!-- x=150, y=118, h=74 -->
+    <polygon points="150,44 166,38 182,42 166,48" fill="#30a14e" />
+    <polygon points="150,44 166,48 166,122 150,118" fill="#216e39" />
+    <polygon points="166,48 182,42 182,116 166,122" fill="#0e4429" />
+  </g>
+  <g class="bar b2">
+    <!-- x=186, y=127, h=50 -->
+    <polygon points="186,77 202,71 218,75 202,81" fill="#40c463" />
+    <polygon points="186,77 202,81 202,131 186,127" fill="#30a14e" />
+    <polygon points="202,81 218,75 218,125 202,131" fill="#216e39" />
+  </g>
+  <g class="bar b3">
+    <!-- x=222, y=136, h=66 -->
+    <polygon points="222,70 238,64 254,68 238,74" fill="#30a14e" />
+    <polygon points="222,70 238,74 238,140 222,136" fill="#216e39" />
+    <polygon points="238,74 254,68 254,134 238,140" fill="#0e4429" />
+  </g>
+  <g class="bar b3">
+    <!-- x=258, y=145, h=28 -->
+    <polygon points="258,117 274,111 290,115 274,121" fill="#9be9a8" />
+    <polygon points="258,117 274,121 274,149 258,145" fill="#40c463" />
+    <polygon points="274,121 290,115 290,143 274,149" fill="#30a14e" />
+  </g>
+  <g class="bar b4">
+    <!-- x=294, y=154, h=82 -->
+    <polygon points="294,72 310,66 326,70 310,76" fill="#216e39" />
+    <polygon points="294,72 310,76 310,158 294,154" fill="#19552c" />
+    <polygon points="310,76 326,70 326,152 310,158" fill="#0e4429" />
+  </g>
+  <g class="bar b5">
+    <!-- x=330, y=163, h=46 -->
+    <polygon points="330,117 346,111 362,115 346,121" fill="#40c463" />
+    <polygon points="330,117 346,121 346,167 330,163" fill="#30a14e" />
+    <polygon points="346,121 362,115 362,161 346,167" fill="#216e39" />
+  </g>
+  <g class="bar b5">
+    <!-- x=366, y=172, h=32 -->
+    <polygon points="366,140 382,134 398,138 382,144" fill="#9be9a8" />
+    <polygon points="366,140 382,144 382,176 366,172" fill="#40c463" />
+    <polygon points="382,144 398,138 398,170 382,176" fill="#30a14e" />
+  </g>
+  <g class="bar b6">
+    <!-- x=402, y=181, h=60 -->
+    <polygon points="402,121 418,115 434,119 418,125" fill="#30a14e" />
+    <polygon points="402,121 418,125 418,185 402,181" fill="#216e39" />
+    <polygon points="418,125 434,119 434,179 418,185" fill="#0e4429" />
+  </g>
+  <g class="bar b7">
+    <!-- x=438, y=190, h=42 -->
+    <polygon points="438,148 454,142 470,146 454,152" fill="#40c463" />
+    <polygon points="438,148 454,152 454,194 438,190" fill="#30a14e" />
+    <polygon points="454,152 470,146 470,188 454,194" fill="#216e39" />
+  </g>
+  <g class="bar b7">
+    <!-- x=474, y=199, h=76 -->
+    <polygon points="474,123 490,117 506,121 490,127" fill="#216e39" />
+    <polygon points="474,123 490,127 490,203 474,199" fill="#19552c" />
+    <polygon points="490,127 506,121 506,197 490,203" fill="#0e4429" />
+  </g>
+  <g class="bar b8">
+    <!-- x=510, y=208, h=52 -->
+    <polygon points="510,156 526,150 542,154 526,160" fill="#40c463" />
+    <polygon points="510,156 526,160 526,212 510,208" fill="#30a14e" />
+    <polygon points="526,160 542,154 542,206 526,212" fill="#216e39" />
+  </g>
+  <g class="bar b8">
+    <!-- x=546, y=217, h=92 (Tall Peak) -->
+    <polygon points="546,125 562,119 578,123 562,129" fill="#216e39" />
+    <polygon points="546,125 562,129 562,221 546,217" fill="#19552c" />
+    <polygon points="562,129 578,123 578,215 562,221" fill="#0e4429" />
+  </g>
+  <g class="bar b9">
+    <!-- x=582, y=226, h=48 -->
+    <polygon points="582,178 598,172 614,176 598,182" fill="#40c463" />
+    <polygon points="582,178 598,182 598,230 582,226" fill="#30a14e" />
+    <polygon points="598,182 614,176 614,224 598,230" fill="#216e39" />
+  </g>
+  <g class="bar b9">
+    <!-- x=618, y=235, h=34 -->
+    <polygon points="618,201 634,195 650,199 634,205" fill="#9be9a8" />
+    <polygon points="618,201 634,205 634,239 618,235" fill="#40c463" />
+    <polygon points="634,205 650,199 650,233 634,239" fill="#30a14e" />
+  </g>
+  <g class="bar b10">
+    <!-- x=654, y=244, h=64 -->
+    <polygon points="654,180 670,174 686,178 670,184" fill="#30a14e" />
+    <polygon points="654,180 670,184 670,248 654,244" fill="#216e39" />
+    <polygon points="670,184 686,178 686,242 670,248" fill="#0e4429" />
+  </g>
+  <g class="bar b10">
+    <!-- x=690, y=253, h=50 -->
+    <polygon points="690,203 706,197 722,201 706,207" fill="#40c463" />
+    <polygon points="690,203 706,207 706,257 690,253" fill="#30a14e" />
+    <polygon points="706,207 722,201 722,251 706,257" fill="#216e39" />
+  </g>
+
+  <!-- Row C (Front) -->
+  <g class="bar b1">
+    <!-- x=112, y=132, h=42 -->
+    <polygon points="112,90 128,84 144,88 128,94" fill="#9be9a8" />
+    <polygon points="112,90 128,94 128,136 112,132" fill="#40c463" />
+    <polygon points="128,94 144,88 144,130 128,136" fill="#30a14e" />
+  </g>
+  <g class="bar b2">
+    <!-- x=148, y=141, h=62 -->
+    <polygon points="148,79 164,73 180,77 164,83" fill="#30a14e" />
+    <polygon points="148,79 164,83 164,145 148,141" fill="#216e39" />
+    <polygon points="164,83 180,77 180,139 164,145" fill="#0e4429" />
+  </g>
+  <g class="bar b3">
+    <!-- x=184, y=150, h=30 -->
+    <polygon points="184,120 200,114 216,118 200,124" fill="#9be9a8" />
+    <polygon points="184,120 200,124 200,154 184,150" fill="#40c463" />
+    <polygon points="200,124 216,118 216,148 200,154" fill="#30a14e" />
+  </g>
+  <g class="bar b4">
+    <!-- x=220, y=159, h=48 -->
+    <polygon points="220,111 236,105 252,109 236,115" fill="#40c463" />
+    <polygon points="220,111 236,115 236,163 220,159" fill="#30a14e" />
+    <polygon points="236,115 252,109 252,157 236,163" fill="#216e39" />
+  </g>
+  <g class="bar b4">
+    <!-- x=256, y=168, h=64 -->
+    <polygon points="256,104 272,98 288,102 272,108" fill="#30a14e" />
+    <polygon points="256,104 272,108 272,172 256,168" fill="#216e39" />
+    <polygon points="272,108 288,102 288,166 272,172" fill="#0e4429" />
+  </g>
+  <g class="bar b5">
+    <!-- x=292, y=177, h=36 -->
+    <polygon points="292,141 308,135 324,139 308,145" fill="#9be9a8" />
+    <polygon points="292,141 308,145 308,181 292,177" fill="#40c463" />
+    <polygon points="308,145 324,139 324,175 308,181" fill="#30a14e" />
+  </g>
+  <g class="bar b6">
+    <!-- x=328, y=186, h=52 -->
+    <polygon points="328,134 344,128 360,132 344,138" fill="#40c463" />
+    <polygon points="328,134 344,138 344,190 328,186" fill="#30a14e" />
+    <polygon points="344,138 360,132 360,184 344,190" fill="#216e39" />
+  </g>
+  <g class="bar b6">
+    <!-- x=364, y=195, h=26 -->
+    <polygon points="364,169 380,163 396,167 380,173" fill="#9be9a8" />
+    <polygon points="364,169 380,173 380,199 364,195" fill="#40c463" />
+    <polygon points="380,173 396,167 396,193 380,199" fill="#30a14e" />
+  </g>
+  <g class="bar b7">
+    <!-- x=400, y=204, h=70 -->
+    <polygon points="400,134 416,128 432,132 416,138" fill="#30a14e" />
+    <polygon points="400,134 416,138 416,208 400,204" fill="#216e39" />
+    <polygon points="416,138 432,132 432,202 416,208" fill="#0e4429" />
+  </g>
+  <g class="bar b7">
+    <!-- x=436, y=213, h=40 -->
+    <polygon points="436,173 452,167 468,171 452,177" fill="#9be9a8" />
+    <polygon points="436,173 452,177 452,217 436,213" fill="#40c463" />
+    <polygon points="452,177 468,171 468,211 452,217" fill="#30a14e" />
+  </g>
+  <g class="bar b8">
+    <!-- x=472, y=222, h=56 -->
+    <polygon points="472,166 488,160 504,164 488,170" fill="#40c463" />
+    <polygon points="472,166 488,170 488,226 472,222" fill="#30a14e" />
+    <polygon points="488,170 504,164 504,220 488,226" fill="#216e39" />
+  </g>
+  <g class="bar b9">
+    <!-- x=508, y=231, h=66 -->
+    <polygon points="508,165 524,159 540,163 524,169" fill="#30a14e" />
+    <polygon points="508,165 524,169 524,235 508,231" fill="#216e39" />
+    <polygon points="524,169 540,163 540,229 524,235" fill="#0e4429" />
+  </g>
+  <g class="bar b9">
+    <!-- x=544, y=240, h=42 -->
+    <polygon points="544,198 560,192 576,196 560,202" fill="#9be9a8" />
+    <polygon points="544,198 560,202 560,244 544,240" fill="#40c463" />
+    <polygon points="560,202 576,196 576,238 560,244" fill="#30a14e" />
+  </g>
+  <g class="bar b10">
+    <!-- x=580, y=249, h=58 -->
+    <polygon points="580,191 596,185 612,189 596,195" fill="#40c463" />
+    <polygon points="580,191 596,195 596,253 580,249" fill="#30a14e" />
+    <polygon points="596,195 612,189 612,247 596,253" fill="#216e39" />
+  </g>
+  <g class="bar b10">
+    <!-- x=616, y=258, h=74 -->
+    <polygon points="616,184 632,178 648,182 632,188" fill="#216e39" />
+    <polygon points="616,184 632,188 632,262 616,258" fill="#19552c" />
+    <polygon points="632,188 648,182 648,256 632,262" fill="#0e4429" />
+  </g>
+  <g class="bar b10">
+    <!-- x=652, y=267, h=44 -->
+    <polygon points="652,223 668,217 684,221 668,227" fill="#9be9a8" />
+    <polygon points="652,223 668,227 668,271 652,267" fill="#40c463" />
+    <polygon points="668,227 684,221 684,265 668,271" fill="#30a14e" />
+  </g>
+  <g class="bar b10">
+    <!-- x=688, y=276, h=52 -->
+    <polygon points="688,224 704,218 720,222 704,228" fill="#40c463" />
+    <polygon points="688,224 704,228 704,280 688,276" fill="#30a14e" />
+    <polygon points="704,228 720,222 720,274 704,280" fill="#216e39" />
+  </g>
+</svg>

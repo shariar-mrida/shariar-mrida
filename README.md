@@ -249,7 +249,7 @@
     <tr>
       <td colspan="2" align="center">
         <a href="https://github.com/shariar-mrida">
-          <img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=shariar-mrida&bg_color=00000000&color=e2e8f0&line=a3e635&point=fb923c&area=true&area_color=a3e635&hide_border=true" alt="GitHub Activity Graph" />
+          <img width="100%" src="./profile-3d-contrib/profile-night-green.svg" alt="3D GitHub Contribution Graph" />
         </a>
       </td>
     </tr>
