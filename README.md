@@ -99,7 +99,7 @@
 
   <table>
     <tr>
-      <td width="50%" valign="top">
+      <td colspan="2" valign="top">
         <a href="https://nsusc.acm.org/members/2421566/"><img src="./NSU_ACM_SC.png" width="46" align="left" alt="NSU ACM Student Chapter" /></a>
         &nbsp;<a href="https://nsusc.acm.org/members/2421566/"><b>NSU ACM Student Chapter</b></a><br/>
         &nbsp;<img src="https://img.shields.io/badge/2025_--_Present-0EA5E9?style=flat-square" alt="2025 - Present" />
@@ -112,6 +112,18 @@
         <b>Mentor of R&amp;D Group &amp; Senior Member, Team Provision</b> <i>(2025 – 2026)</i>
         <ul>
           <li>Conducted academic sessions &amp; coding workshops, developed CSE learning resources, contributed to Technovation's web, and supported chapter-wide event logistics.</li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <td width="50%" valign="top">
+        <img src="https://img.icons8.com/fluency/48/artificial-intelligence.png" width="32" height="32" align="left" alt="Machine Learning Instructor" />
+        &nbsp;<b>The Scientific Classroom - TSC</b><br/>
+        &nbsp;<img src="https://img.shields.io/badge/Instructor-0F766E?style=flat-square" alt="Instructor" />
+        <img src="https://img.shields.io/badge/October_2026-0EA5E9?style=flat-square" alt="October 2026" />
+        <br/><br/>
+        <ul>
+          <li>Taught the course <b>Step Into Machine Learning</b>, introducing core machine learning concepts and practical workflows.</li>
         </ul>
       </td>
       <td width="50%" valign="top">
