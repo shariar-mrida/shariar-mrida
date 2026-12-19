@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="900" viewBox="0 0 640 900">
+  <rect width="640" height="900" fill="#09090b" />
+  <rect x="28" y="28" width="584" height="844" rx="28" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.45" />
+  <text x="320" y="175" text-anchor="middle" fill="#a1a1aa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" font-weight="700" letter-spacing="6">IDENTITY CREDENTIAL</text>
+  <line x1="120" y1="210" x2="520" y2="210" stroke="#ffffff" stroke-width="2" opacity="0.4" />
+  <text x="320" y="345" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="40" font-weight="800" letter-spacing="1">Md. Shariar Islam Mrida</text>
+  <text x="320" y="408" text-anchor="middle" fill="#e4e4e7" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="28" font-weight="700">CSE, North South University</text>
+  <text x="320" y="462" text-anchor="middle" fill="#a1a1aa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" font-weight="600">@shariar-mrida</text>
+  <rect x="96" y="525" width="448" height="170" rx="18" fill="#18181b" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5" />
+  <text x="320" y="580" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="700">CSE Engineer</text>
+  <text x="320" y="622" text-anchor="middle" fill="#d4d4d8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="21">Full-Stack • Machine Learning • Robotics</text>
+  <text x="320" y="664" text-anchor="middle" fill="#a1a1aa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" font-weight="600">NSU ACM Student Chapter</text>
+  <text x="320" y="810" text-anchor="middle" fill="#e4e4e7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="19">github.com/shariar-mrida</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="192" viewBox="0 0 760 192">
+  <rect width="760" height="192" fill="#09090b" />
+  <rect x="0" y="14" width="760" height="4" fill="#ffffff" opacity="0.85" />
+  <rect x="0" y="174" width="760" height="4" fill="#ffffff" opacity="0.85" />
+  <text
+    x="380"
+    y="112"
+    text-anchor="middle"
+    fill="#ffffff"
+    font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+    font-size="48"
+    font-weight="800"
+    letter-spacing="6"
+  >Shariar Mrida  •</text>
+</svg>

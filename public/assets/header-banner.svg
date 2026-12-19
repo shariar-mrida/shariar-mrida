@@ -1,0 +1,356 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 145" width="900" height="145" role="img" aria-label="Md. Shariar Islam Mrida">
+  <defs>
+    <!-- Monochrome Dot Matrix Pattern Mask -->
+    <pattern id="dotPattern" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="2.5" cy="2.5" r="1.85" fill="#ffffff" />
+    </pattern>
+    <mask id="dotMatrixMask">
+      <rect width="900" height="180" fill="url(#dotPattern)" />
+    </mask>
+
+    <!-- Monochrome Printhead Beam -->
+    <linearGradient id="whiteBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Monochrome Subtle Top Line -->
+    <linearGradient id="monoLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Air Radar Sweep Gradient -->
+    <linearGradient id="radarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.7" />
+      <stop offset="60%" stop-color="#ffffff" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+
+    <filter id="whiteGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    .title {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      font-size: 54px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-anchor: middle;
+    }
+    .mono-title {
+      font-family: 'Fira Code', 'Cascadia Code', Consolas, 'Courier New', monospace;
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-anchor: middle;
+    }
+    .label {
+      font-family: 'Fira Code', 'Cascadia Code', Consolas, 'Courier New', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-anchor: middle;
+      fill: #a3a3a3;
+    }
+
+    /* ==================== PHASE 1: DOT MATRIX (0% - 16.66%) ==================== */
+    .p1 { opacity: 0; animation: p1Vis 21s linear infinite; }
+    @keyframes p1Vis {
+      0%, 15%   { opacity: 1; }
+      16.6%     { opacity: 0; }
+      100%      { opacity: 0; }
+    }
+    .dot-reveal { animation: dotSweep 21s linear infinite; }
+    @keyframes dotSweep {
+      0%    { clip-path: inset(0 92% 0 0); }
+      11%   { clip-path: inset(0 0% 0 0); }
+      16.6% { clip-path: inset(0 0% 0 0); }
+      100%  { clip-path: inset(0 92% 0 0); }
+    }
+    .printhead { opacity: 0; animation: headSweep 21s linear infinite; }
+    @keyframes headSweep {
+      0%    { transform: translateX(70px); opacity: 1; }
+      11%   { transform: translateX(830px); opacity: 1; }
+      11.8% { transform: translateX(830px); opacity: 0; }
+      100%  { transform: translateX(70px); opacity: 0; }
+    }
+
+    /* ==================== PHASE 2: GLITCH (16.66% - 33.33%) ==================== */
+    .p2 { opacity: 0; animation: p2Vis 21s linear infinite; }
+    @keyframes p2Vis {
+      0%, 16.5% { opacity: 0; }
+      17.2%     { opacity: 1; }
+      31.8%     { opacity: 1; }
+      33.3%     { opacity: 0; }
+      100%      { opacity: 0; }
+    }
+    .glitch-top {
+      clip-path: inset(0 0 52% 0);
+      animation: gTop 21s steps(1, end) infinite;
+    }
+    @keyframes gTop {
+      0%, 17% { transform: translate(0, 0); opacity: 0; }
+      18%     { transform: translate(-8px, -2px); opacity: 0.9; }
+      19%     { transform: translate(9px, 1px); opacity: 0.7; }
+      20%     { transform: translate(-4px, 0); opacity: 0.8; }
+      21%     { transform: translate(0, 0); opacity: 0; }
+      25%     { transform: translate(7px, -2px); opacity: 0.85; }
+      26%     { transform: translate(-6px, 2px); opacity: 0.75; }
+      27%     { transform: translate(0, 0); opacity: 0; }
+      100%    { transform: translate(0, 0); opacity: 0; }
+    }
+    .glitch-bot {
+      clip-path: inset(48% 0 0 0);
+      animation: gBot 21s steps(1, end) infinite;
+    }
+    @keyframes gBot {
+      0%, 17% { transform: translate(0, 0); opacity: 0; }
+      18%     { transform: translate(8px, 2px); opacity: 0.85; }
+      19%     { transform: translate(-7px, -1px); opacity: 0.7; }
+      20%     { transform: translate(5px, 0); opacity: 0.8; }
+      21%     { transform: translate(0, 0); opacity: 0; }
+      25%     { transform: translate(-8px, 2px); opacity: 0.85; }
+      26%     { transform: translate(6px, -2px); opacity: 0.75; }
+      27%     { transform: translate(0, 0); opacity: 0; }
+      100%    { transform: translate(0, 0); opacity: 0; }
+    }
+
+    /* ==================== PHASE 3: DECODER (33.33% - 50%) ==================== */
+    .p3 { opacity: 0; animation: p3Vis 21s linear infinite; }
+    @keyframes p3Vis {
+      0%, 33.2% { opacity: 0; }
+      33.8%     { opacity: 1; }
+      48.5%     { opacity: 1; }
+      50%       { opacity: 0; }
+      100%      { opacity: 0; }
+    }
+    .dec1 { opacity: 0; animation: d1 21s steps(1, end) infinite; }
+    .dec2 { opacity: 0; animation: d2 21s steps(1, end) infinite; }
+    .dec3 { opacity: 0; animation: d3 21s steps(1, end) infinite; }
+    .dec4 { opacity: 0; animation: d4 21s steps(1, end) infinite; }
+    @keyframes d1 { 0%, 33.5% { opacity: 0; } 33.8% { opacity: 0.75; } 36% { opacity: 0; } 100% { opacity: 0; } }
+    @keyframes d2 { 0%, 35.8% { opacity: 0; } 36%   { opacity: 0.85; } 38% { opacity: 0; } 100% { opacity: 0; } }
+    @keyframes d3 { 0%, 37.8% { opacity: 0; } 38%   { opacity: 0.95; } 40% { opacity: 0; } 100% { opacity: 0; } }
+    @keyframes d4 { 0%, 39.8% { opacity: 0; } 40%   { opacity: 1; }    50% { opacity: 0; } 100% { opacity: 0; } }
+
+    /* ==================== PHASE 4: JITTER (50% - 66.66%) ==================== */
+    .p4 { opacity: 0; animation: p4Vis 21s linear infinite; }
+    @keyframes p4Vis {
+      0%, 49.9% { opacity: 0; }
+      50.5%     { opacity: 1; }
+      65%       { opacity: 1; }
+      66.6%     { opacity: 0; }
+      100%      { opacity: 0; }
+    }
+    .jitter-text { animation: jitterAnim 21s linear infinite; }
+    @keyframes jitterAnim {
+      0%, 50% { transform: translate(0, 0); }
+      51%     { transform: translate(-3px, 2px); }
+      52%     { transform: translate(3px, -2px); }
+      53%     { transform: translate(-4px, -1px); }
+      54%     { transform: translate(3px, 3px); }
+      55%     { transform: translate(-2px, -3px); }
+      56%     { transform: translate(4px, 1px); }
+      57%     { transform: translate(-3px, 2px); }
+      58%     { transform: translate(2px, -2px); }
+      59%     { transform: translate(-1px, 1px); }
+      60%     { transform: translate(0, 0); }
+      100%    { transform: translate(0, 0); }
+    }
+    .jitter-ghost { opacity: 0.3; animation: jitterGhost 21s linear infinite; }
+    @keyframes jitterGhost {
+      0%, 50% { transform: translate(0, 0); opacity: 0; }
+      51%     { transform: translate(5px, -3px); opacity: 0.35; }
+      53%     { transform: translate(-5px, 3px); opacity: 0.3; }
+      55%     { transform: translate(4px, 2px); opacity: 0.35; }
+      57%     { transform: translate(-4px, -2px); opacity: 0.25; }
+      60%     { transform: translate(0, 0); opacity: 0; }
+      100%    { transform: translate(0, 0); opacity: 0; }
+    }
+
+    /* ==================== PHASE 5: REDESIGNED RADAR HUD (66.66% - 83.33%) ==================== */
+    .p5 { opacity: 0; animation: p5Vis 21s linear infinite; }
+    @keyframes p5Vis {
+      0%, 66.5% { opacity: 0; }
+      67.2%     { opacity: 1; }
+      81.8%     { opacity: 1; }
+      83.3%     { opacity: 0; }
+      100%      { opacity: 0; }
+    }
+    .radar-sweep {
+      transform-origin: 96px 76px;
+      animation: radarSpin 21s linear infinite;
+    }
+    @keyframes radarSpin {
+      0%, 66.5% { transform: rotate(0deg); }
+      83.3%     { transform: rotate(720deg); }
+      100%      { transform: rotate(720deg); }
+    }
+    .radar-scan-line {
+      opacity: 0;
+      animation: scanPass 21s ease-in-out infinite;
+    }
+    @keyframes scanPass {
+      0%, 66.5% { transform: translateX(165px); opacity: 0; }
+      67.5%     { transform: translateX(165px); opacity: 1; }
+      75%       { transform: translateX(850px); opacity: 1; }
+      76%       { transform: translateX(850px); opacity: 0; }
+      76.5%     { transform: translateX(165px); opacity: 0; }
+      77.5%     { transform: translateX(165px); opacity: 1; }
+      82.5%     { transform: translateX(850px); opacity: 1; }
+      83.3%     { transform: translateX(850px); opacity: 0; }
+      100%      { transform: translateX(165px); opacity: 0; }
+    }
+    .radar-text-reveal {
+      animation: radarReveal 21s ease-in-out infinite;
+    }
+    @keyframes radarReveal {
+      0%, 66.5% { clip-path: inset(0 100% 0 0); }
+      75%       { clip-path: inset(0 0% 0 0); }
+      83.3%     { clip-path: inset(0 0% 0 0); }
+      100%      { clip-path: inset(0 100% 0 0); }
+    }
+    .radar-ping-1 {
+      transform-origin: 118px 54px;
+      animation: ping1 21s ease-out infinite;
+    }
+    @keyframes ping1 {
+      0%, 68% { opacity: 0; transform: scale(0.4); }
+      70%     { opacity: 1; transform: scale(1); }
+      74%     { opacity: 0; transform: scale(2.4); }
+      76%     { opacity: 0; transform: scale(0.4); }
+      78%     { opacity: 1; transform: scale(1); }
+      82%     { opacity: 0; transform: scale(2.4); }
+      100%    { opacity: 0; transform: scale(0.4); }
+    }
+    .radar-ping-2 {
+      transform-origin: 72px 94px;
+      animation: ping2 21s ease-out infinite;
+    }
+    @keyframes ping2 {
+      0%, 71% { opacity: 0; transform: scale(0.4); }
+      73%     { opacity: 1; transform: scale(1); }
+      77%     { opacity: 0; transform: scale(2.4); }
+      79%     { opacity: 0; transform: scale(0.4); }
+      81%     { opacity: 1; transform: scale(1); }
+      83.3%   { opacity: 0; transform: scale(2.2); }
+      100%    { opacity: 0; transform: scale(0.4); }
+    }
+
+    /* ==================== PHASE 6: LETTER LOADING (83.33% - 100%) ==================== */
+    .p6 { opacity: 0; animation: p6Vis 21s linear infinite; }
+    @keyframes p6Vis {
+      0%, 83.2% { opacity: 0; }
+      83.8%     { opacity: 1; }
+      98.5%     { opacity: 1; }
+      100%      { opacity: 0; }
+    }
+    .letter-reveal {
+      animation: letterLoad 21s steps(23, end) infinite;
+    }
+    @keyframes letterLoad {
+      0%, 83.5% { clip-path: inset(0 88% 0 0); }
+      95%       { clip-path: inset(0 0% 0 0); }
+      100%      { clip-path: inset(0 0% 0 0); }
+    }
+    .letter-cursor {
+      opacity: 0;
+      animation: cursorStep 21s steps(23, end) infinite;
+    }
+    @keyframes cursorStep {
+      0%, 83.4% { transform: translateX(108px); opacity: 0; }
+      83.5%     { transform: translateX(108px); opacity: 1; }
+      95%       { transform: translateX(795px); opacity: 1; }
+      95.5%     { transform: translateX(795px); opacity: 0; }
+      100%      { transform: translateX(108px); opacity: 0; }
+    }
+
+  </style>
+
+  <!-- Subtle Monochrome Top Rule -->
+  <rect x="120" y="12" width="660" height="1.5" fill="url(#monoLine)" />
+
+  <!-- PHASE 1: DOT MATRIX -->
+  <g class="p1">
+    <g class="dot-reveal">
+      <text x="450" y="94" class="title" fill="#ffffff" mask="url(#dotMatrixMask)" filter="url(#whiteGlow)">Md. Shariar Islam Mrida</text>
+    </g>
+    <g class="printhead">
+      <rect x="-10" y="36" width="20" height="72" fill="url(#whiteBeam)" />
+      <line x1="0" y1="34" x2="0" y2="112" stroke="#ffffff" stroke-width="2" />
+    </g>
+  </g>
+
+  <!-- PHASE 2: GLITCH -->
+  <g class="p2">
+    <text x="450" y="94" class="title glitch-top" fill="#a3a3a3">Md. Shariar Islam Mrida</text>
+    <text x="450" y="94" class="title glitch-bot" fill="#d4d4d4">Md. Shariar Islam Mrida</text>
+    <text x="450" y="94" class="title" fill="#ffffff">Md. Shariar Islam Mrida</text>
+  </g>
+
+  <!-- PHASE 3: DECODER -->
+  <g class="p3">
+    <text x="450" y="92" class="mono-title dec1" fill="#737373">0x4D 64 2E #9@! 1$L@M M#1D@</text>
+    <text x="450" y="92" class="mono-title dec2" fill="#a3a3a3">Md. 5#4r!4r 15l@m Mr!d@</text>
+    <text x="450" y="92" class="mono-title dec3" fill="#d4d4d4">Md. Sh4r1ar Isl@m Mr1da</text>
+    <text x="450" y="94" class="title dec4" fill="#ffffff" filter="url(#whiteGlow)">Md. Shariar Islam Mrida</text>
+  </g>
+
+  <!-- PHASE 4: JITTER -->
+  <g class="p4">
+    <text x="450" y="94" class="title jitter-ghost" fill="#a3a3a3">Md. Shariar Islam Mrida</text>
+    <text x="450" y="94" class="title jitter-text" fill="#ffffff">Md. Shariar Islam Mrida</text>
+  </g>
+
+  <!-- PHASE 5: REDESIGNED RADAR HUD -->
+  <g class="p5">
+    <!-- Sleek Left-Side Air-Traffic Radar Scope -->
+    <circle cx="96" cy="76" r="16" fill="none" stroke="#404040" stroke-width="1" stroke-dasharray="2 2" />
+    <circle cx="96" cy="76" r="32" fill="none" stroke="#525252" stroke-width="1" />
+    <circle cx="96" cy="76" r="46" fill="none" stroke="#a3a3a3" stroke-width="1.2" />
+    <circle cx="96" cy="76" r="50" fill="none" stroke="#525252" stroke-width="2.5" stroke-dasharray="1.5 9" />
+    <line x1="44" y1="76" x2="148" y2="76" stroke="#404040" stroke-width="0.9" />
+    <line x1="96" y1="24" x2="96" y2="128" stroke="#404040" stroke-width="0.9" />
+    <g class="radar-sweep">
+      <path d="M 96 76 L 96 30 A 46 46 0 0 1 139 60 Z" fill="url(#radarGrad)" />
+      <line x1="96" y1="76" x2="96" y2="30" stroke="#ffffff" stroke-width="1.8" filter="url(#whiteGlow)" />
+    </g>
+    <circle cx="118" cy="54" r="2.2" fill="#ffffff" />
+    <circle cx="118" cy="54" r="6" fill="none" stroke="#ffffff" stroke-width="1" class="radar-ping-1" />
+    <circle cx="72" cy="94" r="2.2" fill="#d4d4d4" />
+    <circle cx="72" cy="94" r="6" fill="none" stroke="#d4d4d4" stroke-width="1" class="radar-ping-2" />
+
+    <!-- Radar Target Lock Brackets & Sweeping Signal Reveal on Name -->
+    <path d="M 176 42 L 166 42 L 166 110 L 176 110" fill="none" stroke="#737373" stroke-width="1.5" />
+    <path d="M 844 42 L 854 42 L 854 110 L 844 110" fill="none" stroke="#737373" stroke-width="1.5" />
+    <text x="510" y="94" class="title" fill="#2e2e2e">Md. Shariar Islam Mrida</text>
+    <g class="radar-text-reveal">
+      <text x="510" y="94" class="title" fill="#ffffff" filter="url(#whiteGlow)">Md. Shariar Islam Mrida</text>
+    </g>
+    <g class="radar-scan-line">
+      <rect x="-14" y="40" width="28" height="72" fill="url(#whiteBeam)" />
+      <line x1="0" y1="38" x2="0" y2="114" stroke="#ffffff" stroke-width="2" filter="url(#whiteGlow)" />
+    </g>
+  </g>
+
+  <!-- PHASE 6: LETTER LOADING -->
+  <g class="p6">
+    <!-- Dim Unloaded Letter Track -->
+    <text x="450" y="94" class="title" fill="#2e2e2e">Md. Shariar Islam Mrida</text>
+    <!-- Crisp Letter-by-Letter Loaded Reveal -->
+    <g class="letter-reveal">
+      <text x="450" y="94" class="title" fill="#ffffff" filter="url(#whiteGlow)">Md. Shariar Islam Mrida</text>
+    </g>
+    <!-- Advancing Block Cursor -->
+    <rect x="0" y="48" width="16" height="52" rx="2" fill="#ffffff" class="letter-cursor" filter="url(#whiteGlow)" />
+  </g>
+</svg>
