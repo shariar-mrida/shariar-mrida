@@ -20,6 +20,7 @@ interface TrueFocusProps {
   cornerSize?: number;
   borderWidth?: number;
   unfocusedOpacity?: number;
+  className?: string;
 }
 
 interface FocusRect {
@@ -55,7 +56,8 @@ const TrueFocus: FC<TrueFocusProps> = ({
   pauseBetweenAnimations = 1,
   cornerSize = 16,
   borderWidth = 3,
-  unfocusedOpacity = 1
+  unfocusedOpacity = 1,
+  className = ''
 }) => {
   const words = sentence.split(separator).filter(word => word.trim() !== '');
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -151,7 +153,7 @@ const TrueFocus: FC<TrueFocusProps> = ({
 
   return (
     <div
-      className="relative flex gap-[1em] justify-center items-center flex-wrap outline-none select-none"
+      className={`relative flex gap-x-[0.45em] gap-y-[0.2em] justify-center items-center flex-wrap outline-none select-none max-w-full ${className}`.trim()}
       ref={containerRef}
     >
       {focusStyle === 'highlight' && shapes && (
@@ -173,7 +175,7 @@ const TrueFocus: FC<TrueFocusProps> = ({
             ref={el => {
               wordRefs.current[index] = el;
             }}
-            className="relative text-[3rem] font-black cursor-pointer outline-none select-none"
+            className="relative text-[length:inherit] leading-[1.15] font-black cursor-pointer outline-none select-none"
             style={{
               filter: `blur(${isActive ? 0 : blurAmount}px)`,
               opacity: isActive ? 1 : unfocusedOpacity,

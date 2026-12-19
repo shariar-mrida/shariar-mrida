@@ -132,7 +132,7 @@ export default function HomePage() {
           <img
             src={social.icon}
             alt={social.label}
-            className="w-6 h-6 object-contain"
+            className="w-[56%] h-[56%] object-contain"
             draggable={false}
           />
         ),
@@ -213,9 +213,10 @@ export default function HomePage() {
       </div>
 
       {/* Floating React Bits PillNav (Pure Black & White Glass) */}
-      <header className="fixed top-4 left-0 right-0 z-50 flex justify-center px-4 pointer-events-none">
-        <div className="pointer-events-auto">
+      <header className="fixed top-[max(0.75rem,env(safe-area-inset-top))] sm:top-4 left-0 right-0 z-50 flex justify-center px-3 sm:px-4 pointer-events-none">
+        <div className="w-full max-w-5xl flex justify-center pointer-events-none">
           <PillNav
+            className="pointer-events-auto"
             logo={
               <span className="inline-flex items-center font-[family-name:var(--font-mono)] text-xs font-extrabold tracking-tight text-white">
                 MSIM
@@ -230,7 +231,7 @@ export default function HomePage() {
             }}
             theme="dark"
             layout="split"
-            size="lg"
+            size="md"
             surface="glass"
             hoverEffect="glide"
             indicator="dot"
@@ -259,7 +260,7 @@ export default function HomePage() {
       </header>
 
       {/* Floating React Bits Dock Bar for All 9 Social Links (Pure Black & White Theme) */}
-      <div className="fixed inset-x-0 bottom-0 h-32 z-50 pointer-events-none">
+      <div className="fixed inset-x-0 bottom-[env(safe-area-inset-bottom)] h-28 sm:h-32 z-50 pointer-events-none">
         <Dock
           items={dockItems}
           position="bottom"
@@ -299,7 +300,7 @@ export default function HomePage() {
         {/* ==================== HERO SECTION ==================== */}
         <section
           id="home"
-          className="relative min-h-screen flex items-center pt-28 pb-16 px-6 md:px-12 overflow-visible"
+          className="relative min-h-screen flex items-center pt-24 sm:pt-28 pb-12 sm:pb-16 px-4 sm:px-6 md:px-12 overflow-visible"
         >
           {/* React Bits Monochrome Volumetric LightRays Backdrop (Only active when Hero is in view) */}
           <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
@@ -346,9 +347,9 @@ export default function HomePage() {
 
           <div className="relative z-30 pointer-events-none max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             {/* Left Identity Column */}
-            <div className="lg:col-span-7 flex flex-col gap-6">
-              <div className="inline-flex items-center gap-2.5 self-start rounded-full border border-white/15 bg-white/[0.04] backdrop-blur-md px-4 py-1.5">
-                <span className="h-2 w-2 rounded-full bg-white animate-pulse" />
+            <div className="lg:col-span-7 flex flex-col gap-5 sm:gap-6 min-w-0">
+              <div className="inline-flex items-center gap-2 sm:gap-2.5 self-start max-w-full rounded-full border border-white/15 bg-white/[0.04] backdrop-blur-md px-3 sm:px-4 py-1.5">
+                <span className="h-2 w-2 shrink-0 rounded-full bg-white animate-pulse" />
                 <DecryptedText
                   text={PROFILE.statusLine}
                   animateOn="view"
@@ -356,7 +357,7 @@ export default function HomePage() {
                   revealDirection="start"
                   speed={32}
                   scrambleColor="#ffffff"
-                  className="font-[family-name:var(--font-mono)] text-[11px] sm:text-xs tracking-[0.16em] text-zinc-200"
+                  className="font-[family-name:var(--font-mono)] text-[10px] sm:text-xs tracking-[0.1em] sm:tracking-[0.16em] text-zinc-200 leading-snug"
                 />
               </div>
 
@@ -366,7 +367,7 @@ export default function HomePage() {
               </h1>
 
               {/* React Bits TechText Hero Display */}
-              <div className="pointer-events-auto w-full h-[115px] sm:h-[140px] md:h-[160px] -ml-1">
+              <div className="pointer-events-auto w-full h-[76px] sm:h-[120px] md:h-[155px] -ml-1">
                 <TechText
                   text={PROFILE.name}
                   fontWeight={700}
@@ -388,8 +389,8 @@ export default function HomePage() {
               </div>
 
               {/* React Bits RotatingText Role Switcher */}
-              <div className="flex flex-wrap items-center gap-3 text-lg sm:text-2xl font-medium text-zinc-400">
-                <span className="font-[family-name:var(--font-mono)] text-xs uppercase tracking-widest text-zinc-300 border border-white/15 rounded-md px-2.5 py-1">
+              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 text-base sm:text-xl md:text-2xl font-medium text-zinc-400 min-w-0">
+                <span className="font-[family-name:var(--font-mono)] text-[11px] sm:text-xs uppercase tracking-widest text-zinc-300 border border-white/15 rounded-md px-2 sm:px-2.5 py-1">
                   Role
                 </span>
                 <RotatingText
@@ -410,11 +411,11 @@ export default function HomePage() {
                 delay={35}
                 blur={6}
                 distance={14}
-                className="text-zinc-400 text-base sm:text-lg leading-relaxed max-w-2xl"
+                className="text-zinc-400 text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl"
               />
 
               {/* React Bits Magnet + StarBorder CTA Row */}
-              <div className="pointer-events-auto flex flex-wrap items-center gap-4 pt-2">
+              <div className="pointer-events-auto flex flex-wrap items-center gap-3 sm:gap-4 pt-1 sm:pt-2">
                 <Magnet padding={55} magnetStrength={2.8} scale={1.03}>
                   <StarBorder
                     as="a"
@@ -500,8 +501,8 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Mobile-only 3D Lanyard (Desktop uses full-width overlay above) */}
-            <div className="lg:hidden pointer-events-auto relative z-30 w-full h-[520px]">
+            {/* Mobile & Tablet 3D Lanyard (Desktop uses full-width overlay above) */}
+            <div className="lg:hidden pointer-events-auto relative z-30 w-full h-[380px] sm:h-[440px] md:h-[480px]">
               <Lanyard
                 frontImage={PROFILE.lanyardFront}
                 backImage={PROFILE.lanyardBack}
@@ -547,8 +548,8 @@ export default function HomePage() {
         </section>
 
         {/* ==================== REACT BITS PIXELCARD + COUNTUP METRICS BAR ==================== */}
-        <section className="py-14 px-6 md:px-12 max-w-7xl mx-auto">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <section className="py-10 sm:py-14 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 md:gap-6">
             {[
               { value: 25, suffix: '%', label: 'NSU Merit Scholarship' },
               { value: 40, suffix: '+', label: 'Technologies & Tools' },
@@ -565,10 +566,10 @@ export default function HomePage() {
                 clickPulse
                 theme="dark"
                 radius={20}
-                className="cursor-target !w-full !h-[145px] p-6 !place-items-start"
+                className="cursor-target !w-full !h-[126px] sm:!h-[145px] p-4 sm:p-6 !place-items-start"
               >
-                <div className="flex flex-col items-start justify-center h-full gap-1.5">
-                  <div className="text-3xl sm:text-4xl font-extrabold text-white font-[family-name:var(--font-display)]">
+                <div className="flex flex-col items-start justify-center h-full gap-1 sm:gap-1.5">
+                  <div className="text-2xl sm:text-4xl font-extrabold text-white font-[family-name:var(--font-display)]">
                     <CountUp
                       to={metric.value}
                       suffix={metric.suffix}
@@ -578,7 +579,7 @@ export default function HomePage() {
                       replayOnHover
                     />
                   </div>
-                  <span className="font-[family-name:var(--font-mono)] text-xs uppercase tracking-wider text-zinc-300">
+                  <span className="font-[family-name:var(--font-mono)] text-[10px] sm:text-xs uppercase tracking-wider text-zinc-300 leading-snug">
                     {metric.label}
                   </span>
                 </div>
@@ -588,7 +589,7 @@ export default function HomePage() {
         </section>
 
         {/* ==================== ABOUT & HALFTONE REVEAL SECTION (WITH CROSSHAIR + SCRAMBLEDTEXT) ==================== */}
-        <section ref={aboutRef} id="about" className="relative py-20 px-6 md:px-12 max-w-7xl mx-auto overflow-hidden">
+        <section ref={aboutRef} id="about" className="relative py-14 sm:py-20 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto overflow-hidden">
           <Crosshair
             containerRef={aboutRef}
             color="#ffffff"
@@ -599,7 +600,7 @@ export default function HomePage() {
             targetEffect="lock"
             hideCursor={false}
           />
-          <div className="mb-12 flex flex-col items-start gap-4">
+          <div className="mb-8 sm:mb-12 flex flex-col items-start gap-3 sm:gap-4">
             <SplitText
               text="01 // Identity & Philosophy"
               tag="span"
@@ -608,7 +609,7 @@ export default function HomePage() {
               delay={18}
               className="font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.25em] text-zinc-400"
             />
-            <div className="text-3xl sm:text-5xl font-bold tracking-tight text-white">
+            <div className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white max-w-full">
               <TrueFocus
                 sentence="Engineering Intelligent Systems"
                 focusStyle="brackets"
@@ -617,14 +618,16 @@ export default function HomePage() {
                 blurAmount={3.5}
                 animationDuration={0.5}
                 pauseBetweenAnimations={1.4}
+                cornerSize={14}
+                className="!justify-start"
               />
             </div>
           </div>
 
           <AnimatedContent distance={40} duration={0.75} blur={4} once>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
               {/* Interactive WebGL2 HalftoneReveal Portrait (Monochrome) */}
-              <div className="lg:col-span-5">
+              <div className="lg:col-span-5 max-w-sm sm:max-w-md lg:max-w-none mx-auto w-full">
                 <SpotlightCard
                   spotlightColor="rgba(255, 255, 255, 0.18)"
                   borderGlow={0.85}
@@ -669,7 +672,7 @@ export default function HomePage() {
                   className="flex-1 flex flex-col justify-between gap-8 border border-white/10"
                 >
                   <div className="space-y-6">
-                    <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
+                    <div className="pt-2 flex flex-wrap items-center justify-between gap-3 sm:gap-4">
                       <DepthText
                         text="BUILDER"
                         layers={24}
@@ -681,11 +684,11 @@ export default function HomePage() {
                         autoOrbit
                         orbitSpeed={0.3}
                         hoverPush={0.35}
-                        fontSize="clamp(2.8rem, 7vw, 4.8rem)"
+                        fontSize="clamp(2.1rem, 8vw, 4.8rem)"
                         fontWeight={900}
                       />
                       <FuzzyText
-                        fontSize="clamp(1.25rem, 2.6vw, 1.85rem)"
+                        fontSize="clamp(1.1rem, 2.6vw, 1.85rem)"
                         fontWeight={800}
                         color="#d4d4d8"
                         baseIntensity={0.12}
@@ -736,7 +739,7 @@ export default function HomePage() {
         </section>
 
         {/* ==================== ENGINEERING MANIFESTO (METABALLS + SCROLLREVEAL) ==================== */}
-        <section id="manifesto" className="relative py-24 overflow-hidden border-y border-white/10">
+        <section id="manifesto" className="relative py-16 sm:py-24 overflow-hidden border-y border-white/10">
           <div className="absolute inset-0 z-0 pointer-events-none opacity-25">
             {visibleSections.manifesto && (
               <MetaBalls
@@ -756,7 +759,7 @@ export default function HomePage() {
               />
             )}
           </div>
-          <div className="relative z-10 px-6 md:px-12 max-w-5xl mx-auto text-center">
+          <div className="relative z-10 px-4 sm:px-6 md:px-12 max-w-5xl mx-auto text-center">
             <ScrollReveal
               enableBlur
               baseOpacity={0.18}
@@ -765,7 +768,7 @@ export default function HomePage() {
               splitBy="words"
               effect="fade"
               highlightColor="#ffffff"
-              textClassName="text-2xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-tight text-white font-[family-name:var(--font-display)]"
+              textClassName="text-xl sm:text-3xl md:text-5xl font-bold leading-tight tracking-tight text-white font-[family-name:var(--font-display)]"
             >
               Bridging intelligent software, scalable cloud systems, and autonomous hardware—built with precision from first principles.
             </ScrollReveal>
@@ -773,7 +776,7 @@ export default function HomePage() {
         </section>
 
         {/* ==================== TECHNICAL SKILLS & HARDWARE (WITH 3D PARTICLES) ==================== */}
-        <section id="skills" className="relative py-24 overflow-hidden">
+        <section id="skills" className="relative py-16 sm:py-24 overflow-hidden">
           <div className="absolute inset-0 z-0 pointer-events-none opacity-55">
             {visibleSections.skills && (
               <Particles
@@ -794,8 +797,8 @@ export default function HomePage() {
             )}
           </div>
 
-          <div className="relative z-10 px-6 md:px-12 max-w-7xl mx-auto">
-            <div className="mb-12 flex flex-col gap-3">
+          <div className="relative z-10 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto">
+            <div className="mb-8 sm:mb-12 flex flex-col gap-3">
               <span className="font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.25em] text-zinc-400">
                 02 // Technical Stack &amp; Robotics
               </span>
@@ -808,12 +811,12 @@ export default function HomePage() {
                 triggerOnHover
                 color="#ffffff"
                 accentColor="#a1a1aa"
-                className="text-3xl sm:text-5xl font-extrabold tracking-tight font-[family-name:var(--font-display)]"
+                className="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight font-[family-name:var(--font-display)]"
               />
             </div>
 
             {/* React Bits LogoLoop Dual Marquee */}
-            <div className="space-y-6 mb-14 rounded-3xl border border-white/10 bg-[#0a0a0a]/90 backdrop-blur-md py-8 px-2 overflow-hidden">
+            <div className="space-y-5 sm:space-y-6 mb-10 sm:mb-14 rounded-3xl border border-white/10 bg-[#0a0a0a]/90 backdrop-blur-md py-6 sm:py-8 px-2 overflow-hidden">
               <LogoLoop
                 logos={TECH_LOGOS_ROW_1}
                 speed={70}
@@ -882,7 +885,7 @@ export default function HomePage() {
             </div>
 
             {/* React Bits TextLoop + GlareHover Hardware Builds */}
-            <div className="rounded-3xl border border-white/10 bg-[#0a0a0a]/90 backdrop-blur-md p-6 sm:p-8 space-y-6 overflow-hidden">
+            <div className="rounded-3xl border border-white/10 bg-[#0a0a0a]/90 backdrop-blur-md p-4 sm:p-6 md:p-8 space-y-5 sm:space-y-6 overflow-hidden">
               <div className="flex items-center justify-between flex-wrap gap-3">
                 <div className="inline-flex items-center gap-2 font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.2em] text-white">
                   <Cpu className="w-4 h-4" />
@@ -893,7 +896,7 @@ export default function HomePage() {
                 </span>
               </div>
 
-              <div className="relative w-full h-[140px] sm:h-[180px] overflow-hidden rounded-2xl border border-white/10 bg-black/50">
+              <div className="relative w-full h-[104px] sm:h-[145px] md:h-[180px] overflow-hidden rounded-2xl border border-white/10 bg-black/50">
                 <TextLoop
                   text="SEQUENTIAL CIRCUITS • LINE FOLLOWER ROBOT • ROBOTIC HAND (IN PROGRESS) • AI-POWERED DRONE (IN PROGRESS)"
                   shape="wave"
@@ -957,7 +960,7 @@ export default function HomePage() {
         </section>
 
         {/* ==================== EXPERIENCE & VENTURES (WAVES + ELECTRIC BORDER) ==================== */}
-        <section id="experience" className="relative py-24 overflow-hidden">
+        <section id="experience" className="relative py-16 sm:py-24 overflow-hidden">
           {/* Free React Bits WebGL2 Waves Backdrop (Only active when in view) */}
           <div className="absolute inset-0 z-0 pointer-events-none opacity-60">
             {visibleSections.experience && (
@@ -979,8 +982,8 @@ export default function HomePage() {
             )}
           </div>
 
-          <div className="relative z-10 px-6 md:px-12 max-w-7xl mx-auto">
-            <div className="mb-12 flex flex-col gap-3">
+          <div className="relative z-10 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto">
+            <div className="mb-8 sm:mb-12 flex flex-col gap-3">
               <span className="font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.25em] text-zinc-400">
                 03 // Leadership, Startups &amp; Teaching
               </span>
@@ -993,11 +996,11 @@ export default function HomePage() {
                 triggerOnHover
                 color="#ffffff"
                 accentColor="#a1a1aa"
-                className="text-3xl sm:text-5xl font-extrabold tracking-tight font-[family-name:var(--font-display)]"
+                className="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight font-[family-name:var(--font-display)]"
               />
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
               {EXPERIENCES.map((exp) => {
                 const card = (
                   <SpotlightCard
@@ -1005,24 +1008,24 @@ export default function HomePage() {
                     borderGlow={0.85}
                     intensity={0.2}
                     theme="dark"
-                    className="cursor-target p-7 border border-white/10 flex flex-col gap-5 h-full"
+                    className="cursor-target p-5 sm:p-7 border border-white/10 flex flex-col gap-5 h-full"
                   >
-                    <div className="flex flex-wrap items-start justify-between gap-4">
-                      <div className="flex items-center gap-4">
+                    <div className="flex flex-wrap items-start justify-between gap-3 sm:gap-4">
+                      <div className="flex items-center gap-3 sm:gap-4 min-w-0">
                         {exp.logo ? (
                           <img
                             src={exp.logo}
                             alt={exp.organization}
-                            className="w-12 h-12 rounded-xl object-contain bg-white/5 p-1.5 border border-white/15"
+                            className="w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-xl object-contain bg-white/5 p-1.5 border border-white/15"
                           />
                         ) : (
-                          <div className="w-12 h-12 rounded-xl flex items-center justify-center font-[family-name:var(--font-display)] font-bold text-lg border border-white/15 bg-white/[0.06] text-white">
+                          <div className="w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-xl flex items-center justify-center font-[family-name:var(--font-display)] font-bold text-base sm:text-lg border border-white/15 bg-white/[0.06] text-white">
                             {exp.organization.slice(0, 2).toUpperCase()}
                           </div>
                         )}
-                        <div>
+                        <div className="min-w-0">
                           <div className="flex items-center gap-2">
-                            <h3 className="text-xl font-bold text-white">{exp.organization}</h3>
+                            <h3 className="text-lg sm:text-xl font-bold text-white leading-snug">{exp.organization}</h3>
                             {exp.href && (
                               <a
                                 href={exp.href}
@@ -1098,7 +1101,7 @@ export default function HomePage() {
         </section>
 
         {/* ==================== EDUCATION SECTION (BEAMS + ELECTRIC BORDER) ==================== */}
-        <section id="education" className="relative py-24 overflow-hidden">
+        <section id="education" className="relative py-16 sm:py-24 overflow-hidden">
           <div className="absolute inset-0 z-0 pointer-events-none opacity-50">
             {visibleSections.education && (
               <Beams
@@ -1116,12 +1119,12 @@ export default function HomePage() {
             )}
           </div>
 
-          <div className="relative z-10 px-6 md:px-12 max-w-7xl mx-auto">
-            <div className="mb-12 flex flex-col items-start gap-4">
+          <div className="relative z-10 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto">
+            <div className="mb-8 sm:mb-12 flex flex-col items-start gap-3 sm:gap-4">
               <span className="font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.25em] text-zinc-400">
                 04 // Academic Journey
               </span>
-              <div className="text-3xl sm:text-5xl font-bold tracking-tight text-white">
+              <div className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white max-w-full">
                 <TrueFocus
                   sentence="Academic Foundation"
                   focusStyle="underline"
@@ -1130,11 +1133,12 @@ export default function HomePage() {
                   blurAmount={3}
                   animationDuration={0.5}
                   pauseBetweenAnimations={1.6}
+                  className="!justify-start"
                 />
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
               {EDUCATION.map((edu) => {
                 const card = (
                   <SpotlightCard
@@ -1142,12 +1146,12 @@ export default function HomePage() {
                     borderGlow={0.85}
                     intensity={0.2}
                     theme="dark"
-                    className="cursor-target p-7 border border-white/10 flex flex-col justify-between gap-5 h-full"
+                    className="cursor-target p-5 sm:p-7 border border-white/10 flex flex-col justify-between gap-5 h-full"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-4">
-                      <div className="flex items-center gap-4">
+                      <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
                         {edu.logo ? (
-                          <div className="h-16 w-16 rounded-2xl bg-white p-2 flex items-center justify-center shrink-0">
+                          <div className="h-13 w-13 sm:h-16 sm:w-16 rounded-2xl bg-white p-2 flex items-center justify-center shrink-0">
                             <img
                               src={edu.logo}
                               alt={edu.institution}
@@ -1155,15 +1159,15 @@ export default function HomePage() {
                             />
                           </div>
                         ) : (
-                          <div className="h-14 w-14 rounded-2xl flex items-center justify-center border border-white/15 bg-white/[0.06] text-white shrink-0">
-                            <GraduationCap className="w-7 h-7" />
+                          <div className="h-12 w-12 sm:h-14 sm:w-14 rounded-2xl flex items-center justify-center border border-white/15 bg-white/[0.06] text-white shrink-0">
+                            <GraduationCap className="w-6 h-6 sm:w-7 sm:h-7" />
                           </div>
                         )}
-                        <div>
-                          <h3 className="text-xl sm:text-2xl font-bold text-white">
+                        <div className="min-w-0">
+                          <h3 className="text-lg sm:text-2xl font-bold text-white leading-snug">
                             {edu.institution}
                           </h3>
-                          <p className="text-sm sm:text-base text-zinc-300 mt-0.5">{edu.degree}</p>
+                          <p className="text-xs sm:text-base text-zinc-300 mt-0.5">{edu.degree}</p>
                         </div>
                       </div>
 
@@ -1205,8 +1209,8 @@ export default function HomePage() {
         </section>
 
         {/* ==================== INTERACTIVE TEXTPRESSURE SHOWCASE ==================== */}
-        <section className="py-12 px-6 md:px-12 max-w-7xl mx-auto">
-          <div className="w-full h-[140px] sm:h-[200px] flex items-center justify-center">
+        <section className="py-8 sm:py-12 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto">
+          <div className="w-full h-[80px] sm:h-[140px] md:h-[200px] flex items-center justify-center overflow-hidden">
             <TextPressure
               text="SHARIAR MRIDA"
               flex
@@ -1217,13 +1221,13 @@ export default function HomePage() {
               pressureColor="#a1a1aa"
               idle="wave"
               clickRipple
-              minFontSize={36}
+              minFontSize={20}
             />
           </div>
         </section>
 
         {/* ==================== CODING ACTIVITY & STATS (LETTERGLITCH + GLITCHTEXT) ==================== */}
-        <section id="stats" className="relative py-24 overflow-hidden">
+        <section id="stats" className="relative py-16 sm:py-24 overflow-hidden">
           {/* React Bits Monochrome LetterGlitch WebGL2 Backdrop (Only active when in view) */}
           <div className="absolute inset-0 z-0 pointer-events-none opacity-45">
             {visibleSections.stats && (
@@ -1244,8 +1248,8 @@ export default function HomePage() {
             )}
           </div>
 
-          <div className="relative z-10 px-6 md:px-12 max-w-7xl mx-auto">
-            <div className="mb-12 flex flex-col items-start gap-3">
+          <div className="relative z-10 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto">
+            <div className="mb-8 sm:mb-12 flex flex-col items-start gap-3">
               <span className="font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.25em] text-zinc-400">
                 05 // Telemetry &amp; Contributions
               </span>
@@ -1255,15 +1259,15 @@ export default function HomePage() {
                 trigger="always"
                 color="#ffffff"
                 shadowColors={['#ffffff', '#71717a']}
-                fontSize="clamp(2rem, 5vw, 3.4rem)"
+                fontSize="clamp(1.35rem, 5.2vw, 3.4rem)"
                 fontWeight={900}
-                className="!mx-0 font-[family-name:var(--font-display)] tracking-tight"
+                className="!mx-0 font-[family-name:var(--font-display)] tracking-tight max-w-full"
               >
                 ACTIVITY &amp; METRICS
               </GlitchText>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
               {/* GitHub Stats — Lightweight Frosted GlareHover */}
               <GlareHover
                 width="100%"
@@ -1275,11 +1279,11 @@ export default function HomePage() {
                 glareOpacity={0.22}
                 glareAngle={-35}
                 rimGlint
-                className="cursor-target p-6 flex flex-col gap-4 w-full"
+                className="cursor-target p-4 sm:p-6 flex flex-col gap-4 w-full"
               >
-                <div className="w-full flex items-center justify-between font-[family-name:var(--font-mono)] text-xs text-zinc-400">
+                <div className="w-full flex flex-wrap items-center justify-between gap-2 font-[family-name:var(--font-mono)] text-[10px] sm:text-xs text-zinc-400">
                   <span className="inline-flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-white" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-white shrink-0" />
                     GITHUB TELEMETRY
                   </span>
                   <span className="text-white">@shariar-mrida</span>
@@ -1311,11 +1315,11 @@ export default function HomePage() {
                 glareOpacity={0.22}
                 glareAngle={-35}
                 rimGlint
-                className="cursor-target p-6 flex flex-col gap-4 w-full"
+                className="cursor-target p-4 sm:p-6 flex flex-col gap-4 w-full"
               >
-                <div className="w-full flex items-center justify-between font-[family-name:var(--font-mono)] text-xs text-zinc-400">
+                <div className="w-full flex flex-wrap items-center justify-between gap-2 font-[family-name:var(--font-mono)] text-[10px] sm:text-xs text-zinc-400">
                   <span className="inline-flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-white" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-white shrink-0" />
                     LANGUAGE DISTRIBUTION
                   </span>
                   <span className="text-white">REPOSITORIES</span>
@@ -1343,11 +1347,11 @@ export default function HomePage() {
                   borderGlow={0.85}
                   intensity={0.2}
                   theme="dark"
-                  className="cursor-target p-6 sm:p-8 border border-white/15 flex flex-col items-center gap-4"
+                  className="cursor-target p-4 sm:p-8 border border-white/15 flex flex-col items-center gap-4"
                 >
-                  <div className="w-full flex items-center justify-between font-[family-name:var(--font-mono)] text-xs text-zinc-400">
+                  <div className="w-full flex flex-wrap items-center justify-between gap-2 font-[family-name:var(--font-mono)] text-[10px] sm:text-xs text-zinc-400">
                     <span className="inline-flex items-center gap-2">
-                      <span className="h-1.5 w-1.5 rounded-full bg-white" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-white shrink-0" />
                       LEETCODE PROBLEM SOLVING &amp; HEATMAP
                     </span>
                     <span className="text-white">ShariarMrida</span>
@@ -1386,11 +1390,11 @@ export default function HomePage() {
                     borderGlow={0.85}
                     intensity={0.2}
                     theme="dark"
-                    className="p-6 border border-white/10 space-y-4"
+                    className="p-4 sm:p-6 border border-white/10 space-y-4"
                   >
-                    <div className="flex items-center justify-between font-[family-name:var(--font-mono)] text-xs text-zinc-400">
+                    <div className="flex flex-wrap items-center justify-between gap-2 font-[family-name:var(--font-mono)] text-[10px] sm:text-xs text-zinc-400">
                       <span className="inline-flex items-center gap-2">
-                        <span className="h-1.5 w-1.5 rounded-full bg-white" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-white shrink-0" />
                         3D GITHUB CONTRIBUTION LANDSCAPE
                       </span>
                       <span className="text-white">@shariar-mrida</span>
@@ -1417,7 +1421,7 @@ export default function HomePage() {
         </section>
 
         {/* ==================== CONTACT & CURVED INPUT FOOTER (DITHER + ELECTRIC BORDER) ==================== */}
-        <section id="contact" className="relative pt-24 pb-36 overflow-hidden">
+        <section id="contact" className="relative pt-16 sm:pt-24 pb-32 sm:pb-36 overflow-hidden">
           {/* React Bits Monochrome Bayer-Dithered WebGL Wave Backdrop (Only active when in view) */}
           <div className="absolute inset-0 z-0 pointer-events-none opacity-30">
             {visibleSections.contact && (
@@ -1438,7 +1442,7 @@ export default function HomePage() {
             )}
           </div>
 
-          <div className="relative z-10 px-6 md:px-12 max-w-6xl mx-auto">
+          <div className="relative z-10 px-4 sm:px-6 md:px-12 max-w-6xl mx-auto">
             <AnimatedContent distance={45} duration={0.8} blur={4} once>
               <ElectricBorder
                 color="#ffffff"
@@ -1455,7 +1459,7 @@ export default function HomePage() {
                   borderGlow={0.9}
                   intensity={0.22}
                   theme="dark"
-                  className="p-8 sm:p-14 border border-white/10 flex flex-col items-center text-center gap-8"
+                  className="p-5 sm:p-10 md:p-14 border border-white/10 flex flex-col items-center text-center gap-6 sm:gap-8"
                 >
                   <span className="font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.25em] text-zinc-400">
                     06 // Open Channel
@@ -1472,7 +1476,7 @@ export default function HomePage() {
                     autoOrbit
                     orbitSpeed={0.3}
                     hoverPush={0.35}
-                    fontSize="clamp(2.5rem, 8vw, 5.2rem)"
+                    fontSize="clamp(2rem, 8.5vw, 5.2rem)"
                     fontWeight={900}
                   />
 
@@ -1482,21 +1486,21 @@ export default function HomePage() {
                     shineColor="#ffffff"
                     speed={3.2}
                     glow={0.3}
-                    className="max-w-2xl text-base sm:text-lg"
+                    className="max-w-2xl text-sm sm:text-base md:text-lg"
                   />
 
                   {/* React Bits CurvedInput (Monochrome Black & White) */}
-                  <div className="w-full flex flex-col items-center gap-3 pt-2 overflow-x-auto">
+                  <div className="w-full max-w-[520px] flex flex-col items-center gap-3 pt-1 sm:pt-2">
                     <CurvedInput
                       value={contactInput}
                       onChange={setContactInput}
                       onSubmit={handleContactSubmit}
-                      placeholder="Drop your email or project idea..."
+                      placeholder="Drop your email or idea..."
                       buttonText="Send Signal"
                       type="text"
                       ariaLabel="Send a message to Md. Shariar Islam Mrida"
                       theme="dark"
-                      width={520}
+                      width="100%"
                       bend={26}
                       height={64}
                       cornerRadius={18}
@@ -1511,7 +1515,7 @@ export default function HomePage() {
                       shadowSize="lg"
                       showButton
                       showIcon
-                      className="cursor-target max-w-full"
+                      className="cursor-target w-full"
                     />
                     {contactFeedback && (
                       <p className="font-[family-name:var(--font-mono)] text-xs text-white">
@@ -1521,7 +1525,7 @@ export default function HomePage() {
                   </div>
 
                   {/* All 9 Social Links with Logos/Icons */}
-                  <div className="flex flex-wrap justify-center gap-3 pt-4">
+                  <div className="flex flex-wrap justify-center gap-2 sm:gap-3 pt-2 sm:pt-4">
                     {SOCIAL_LINKS.map((social) => (
                       <StarBorder
                         key={social.label}
@@ -1536,7 +1540,7 @@ export default function HomePage() {
                         hover="reveal"
                         theme="dark"
                         backgroundColor="#0a0a0a"
-                        className="cursor-target px-4 py-2 text-xs sm:text-sm"
+                        className="cursor-target px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm"
                         data-cursor-label={social.label.toUpperCase()}
                       >
                         <img

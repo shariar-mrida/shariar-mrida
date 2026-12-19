@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, JetBrains_Mono, Syne } from "next/font/google";
 import "./globals.css";
 
@@ -22,6 +22,13 @@ const syne = Syne({
 
 const SITE_URL = "https://shariar-mrida.github.io/shariar-mrida/";
 const OG_IMAGE = "https://shariar-mrida.github.io/shariar-mrida/assets/profileU.jpeg";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#050505",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

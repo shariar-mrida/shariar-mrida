@@ -248,7 +248,8 @@ const TextPressure: React.FC<TextPressureProps> = ({
 
     const resize = () => {
       const { width: containerW, height: containerH } = container.getBoundingClientRect();
-      const nextFontSize = Math.max(chars.length ? containerW / (chars.length / 2) : minFontSize, minFontSize);
+      const divisor = containerW < 640 ? chars.length * 0.72 : chars.length / 2;
+      const nextFontSize = Math.max(chars.length ? containerW / divisor : minFontSize, minFontSize);
       setFontSize(nextFontSize);
       setScaleY(scale && containerH > 0 ? containerH / nextFontSize : 1);
     };
@@ -391,7 +392,7 @@ const TextPressure: React.FC<TextPressureProps> = ({
   } as CSSProperties;
 
   return (
-    <div ref={containerRef} className="relative w-full h-full bg-transparent">
+    <div ref={containerRef} className="relative w-full h-full bg-transparent overflow-hidden flex items-center">
       <style>{`
         @import url('${fontUrl}');
 
