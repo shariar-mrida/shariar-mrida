@@ -360,6 +360,11 @@ export default function HomePage() {
                 />
               </div>
 
+              {/* Semantic H1 for Search Engine Indexing (TechText renders on Canvas) */}
+              <h1 className="sr-only">
+                Md. Shariar Islam Mrida (Shariar Mrida) — AI, Machine Learning, Deep Learning, Web &amp; App Developer | CSE, North South University | EpiderAI, InverseMe, The Scientific Classroom (TSC), NSU ACM SC
+              </h1>
+
               {/* React Bits TechText Hero Display */}
               <div className="pointer-events-auto w-full h-[115px] sm:h-[140px] md:h-[160px] -ml-1">
                 <TechText

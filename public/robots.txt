@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shariar-mrida.github.io/shariar-mrida/sitemap.xml
