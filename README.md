@@ -16,6 +16,7 @@
 
   <!-- Social & Contact Badges -->
   <p>
+    <a href="https://shariar-mrida.github.io/shariar-mrida/"><img src="https://img.shields.io/badge/Portfolio%20Website-000000?style=for-the-badge&logo=githubpages&logoColor=white" alt="Portfolio Website" /></a>
     <a href="https://github.com/shariar-mrida"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
     <a href="https://www.linkedin.com/in/shariar-mrida"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
     <a href="https://leetcode.com/u/ShariarMrida"><img src="https://img.shields.io/badge/LeetCode-FFA116?style=for-the-badge&logo=leetcode&logoColor=black" alt="LeetCode" /></a>
