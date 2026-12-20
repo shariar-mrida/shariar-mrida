@@ -69,12 +69,74 @@ const Particles = dynamic(() => import('@/components/Particles'), { ssr: false }
 const Dither = dynamic(() => import('@/components/Dither'), { ssr: false });
 const MetaBalls = dynamic(() => import('@/components/MetaBalls'), { ssr: false });
 
+function ContactSignalForm() {
+  const [contactInput, setContactInput] = useState('');
+  const [contactFeedback, setContactFeedback] = useState<string | null>(null);
+
+  const handleContactSubmit = (value: string) => {
+    const trimmed = value.trim();
+    if (!trimmed) return;
+    const subject = encodeURIComponent('Collaboration Inquiry — Shariar Mrida Profile');
+    const body = encodeURIComponent(
+      `Hi Shariar,\n\n${trimmed}\n\nSent from your interactive portfolio website.`
+    );
+    window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
+    setContactFeedback(
+      `Opening mail client for "${trimmed.slice(0, 48)}${trimmed.length > 48 ? '...' : ''}"`
+    );
+    setContactInput('');
+  };
+
+  return (
+    <div className="w-full max-w-[520px] flex flex-col items-center gap-3 pt-1 sm:pt-2">
+      <CurvedInput
+        value={contactInput}
+        onChange={setContactInput}
+        onSubmit={handleContactSubmit}
+        placeholder="Drop your email or idea..."
+        buttonText="Send Signal"
+        type="text"
+        ariaLabel="Send a message to Md. Shariar Islam Mrida"
+        theme="dark"
+        width="100%"
+        bend={26}
+        height={64}
+        cornerRadius={18}
+        borderWidth={1.5}
+        fontSize={15}
+        backgroundColor="#0a0a0a"
+        textColor="#ffffff"
+        placeholderColor="#71717a"
+        borderColor="#ffffff"
+        buttonColor="#ffffff"
+        buttonTextColor="#050505"
+        shadowSize="lg"
+        showButton
+        showIcon
+        className="cursor-target w-full"
+      />
+      {contactFeedback && (
+        <p className="font-[family-name:var(--font-mono)] text-xs text-white">
+          {contactFeedback}
+        </p>
+      )}
+    </div>
+  );
+}
+
 export default function HomePage() {
   const [activeSection, setActiveSection] = useState('#home');
   const [visibleSections, setVisibleSections] = useState<Record<string, boolean>>({ home: true });
-  const [contactInput, setContactInput] = useState('');
-  const [contactFeedback, setContactFeedback] = useState<string | null>(null);
+  const [isDesktop, setIsDesktop] = useState<boolean | null>(null);
   const aboutRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const sync = () => setIsDesktop(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
 
   useEffect(() => {
     const ids = NAV_ITEMS.map((item) => item.href.replace('#', ''));
@@ -105,7 +167,7 @@ export default function HomePage() {
           return changed ? next : prev;
         });
       },
-      { rootMargin: '220px 0px 220px 0px', threshold: 0.01 }
+      { rootMargin: '100px 0px 100px 0px', threshold: 0.01 }
     );
 
     ids.forEach((id) => {
@@ -147,20 +209,6 @@ export default function HomePage() {
       })),
     []
   );
-
-  const handleContactSubmit = (value: string) => {
-    const trimmed = value.trim();
-    if (!trimmed) return;
-    const subject = encodeURIComponent('Collaboration Inquiry — Shariar Mrida Profile');
-    const body = encodeURIComponent(
-      `Hi Shariar,\n\n${trimmed}\n\nSent from your interactive portfolio website.`
-    );
-    window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
-    setContactFeedback(
-      `Opening mail client for "${trimmed.slice(0, 48)}${trimmed.length > 48 ? '...' : ''}"`
-    );
-    setContactInput('');
-  };
 
   return (
     <ClickSpark
@@ -320,30 +368,32 @@ export default function HomePage() {
             )}
           </div>
 
-          {/* Full-Width 3D Lanyard Canvas (100% Hero Width & Height from Top Edge — Impossible to Chop) */}
-          <div className="hidden lg:block absolute inset-0 w-full h-full z-20 pointer-events-auto">
-            <Lanyard
-              frontImage={PROFILE.lanyardFront}
-              backImage={PROFILE.lanyardBack}
-              strapImage={PROFILE.lanyardStrap}
-              imageFit="cover"
-              cardColor="#09090b"
-              orientation="portrait"
-              finish="matte"
-              cornerRadius={0.3}
-              size={0.44}
-              anchor="right"
-              strapLength={0.44}
-              strapColor="#09090b"
-              metal="silver"
-              gravity={1}
-              damping={0.5}
-              breeze={0.5}
-              interactive
-              intro
-              className="w-full h-full"
-            />
-          </div>
+          {/* Full-Width 3D Lanyard Canvas (Desktop only — single Three.js instance) */}
+          {isDesktop === true && (
+            <div className="hidden lg:block absolute inset-0 w-full h-full z-20 pointer-events-auto">
+              <Lanyard
+                frontImage={PROFILE.lanyardFront}
+                backImage={PROFILE.lanyardBack}
+                strapImage={PROFILE.lanyardStrap}
+                imageFit="cover"
+                cardColor="#09090b"
+                orientation="portrait"
+                finish="matte"
+                cornerRadius={0.3}
+                size={0.44}
+                anchor="right"
+                strapLength={0.44}
+                strapColor="#09090b"
+                metal="silver"
+                gravity={1}
+                damping={0.5}
+                breeze={0.5}
+                interactive
+                intro
+                className="w-full h-full"
+              />
+            </div>
+          )}
 
           <div className="relative z-30 pointer-events-none max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             {/* Left Identity Column */}
@@ -501,30 +551,32 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Mobile & Tablet 3D Lanyard (Desktop uses full-width overlay above) */}
-            <div className="lg:hidden pointer-events-auto relative z-30 w-full h-[380px] sm:h-[440px] md:h-[480px]">
-              <Lanyard
-                frontImage={PROFILE.lanyardFront}
-                backImage={PROFILE.lanyardBack}
-                strapImage={PROFILE.lanyardStrap}
-                imageFit="cover"
-                cardColor="#09090b"
-                orientation="portrait"
-                finish="matte"
-                cornerRadius={0.3}
-                size={0.46}
-                anchor="center"
-                strapLength={0.44}
-                strapColor="#09090b"
-                metal="silver"
-                gravity={1}
-                damping={0.5}
-                breeze={0.5}
-                interactive
-                intro
-                className="w-full h-full"
-              />
-            </div>
+            {/* Mobile & Tablet 3D Lanyard (Single Three.js instance; desktop uses full-width overlay above) */}
+            {isDesktop === false && (
+              <div className="lg:hidden pointer-events-auto relative z-30 w-full h-[380px] sm:h-[440px] md:h-[480px]">
+                <Lanyard
+                  frontImage={PROFILE.lanyardFront}
+                  backImage={PROFILE.lanyardBack}
+                  strapImage={PROFILE.lanyardStrap}
+                  imageFit="cover"
+                  cardColor="#09090b"
+                  orientation="portrait"
+                  finish="matte"
+                  cornerRadius={0.3}
+                  size={0.46}
+                  anchor="center"
+                  strapLength={0.44}
+                  strapColor="#09090b"
+                  metal="silver"
+                  gravity={1}
+                  damping={0.5}
+                  breeze={0.5}
+                  interactive
+                  intro
+                  className="w-full h-full"
+                />
+              </div>
+            )}
           </div>
         </section>
 
@@ -675,8 +727,8 @@ export default function HomePage() {
                     <div className="pt-2 flex flex-wrap items-center justify-between gap-3 sm:gap-4">
                       <DepthText
                         text="BUILDER"
-                        layers={24}
-                        depth={2}
+                        layers={16}
+                        depth={2.8}
                         faceColor="#ffffff"
                         depthColor="#52525b"
                         gradientDepth
@@ -1467,8 +1519,8 @@ export default function HomePage() {
 
                   <DepthText
                     text="LET'S BUILD"
-                    layers={26}
-                    depth={2}
+                    layers={18}
+                    depth={2.8}
                     faceColor="#ffffff"
                     depthColor="#52525b"
                     gradientDepth
@@ -1490,39 +1542,7 @@ export default function HomePage() {
                   />
 
                   {/* React Bits CurvedInput (Monochrome Black & White) */}
-                  <div className="w-full max-w-[520px] flex flex-col items-center gap-3 pt-1 sm:pt-2">
-                    <CurvedInput
-                      value={contactInput}
-                      onChange={setContactInput}
-                      onSubmit={handleContactSubmit}
-                      placeholder="Drop your email or idea..."
-                      buttonText="Send Signal"
-                      type="text"
-                      ariaLabel="Send a message to Md. Shariar Islam Mrida"
-                      theme="dark"
-                      width="100%"
-                      bend={26}
-                      height={64}
-                      cornerRadius={18}
-                      borderWidth={1.5}
-                      fontSize={15}
-                      backgroundColor="#0a0a0a"
-                      textColor="#ffffff"
-                      placeholderColor="#71717a"
-                      borderColor="#ffffff"
-                      buttonColor="#ffffff"
-                      buttonTextColor="#050505"
-                      shadowSize="lg"
-                      showButton
-                      showIcon
-                      className="cursor-target w-full"
-                    />
-                    {contactFeedback && (
-                      <p className="font-[family-name:var(--font-mono)] text-xs text-white">
-                        {contactFeedback}
-                      </p>
-                    )}
-                  </div>
+                  <ContactSignalForm />
 
                   {/* All 9 Social Links with Logos/Icons */}
                   <div className="flex flex-wrap justify-center gap-2 sm:gap-3 pt-2 sm:pt-4">

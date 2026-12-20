@@ -223,7 +223,7 @@ const SpotlightCard = ({
     };
 
     const wake = () => {
-      if (raf || !alive) return;
+      if (raf || !alive || (!state.visible && state.presence === 0)) return;
       last = performance.now();
       raf = requestAnimationFrame(tick);
     };
@@ -233,6 +233,7 @@ const SpotlightCard = ({
       pointer.x = event.clientX;
       pointer.y = event.clientY;
       pointer.active = true;
+      if (!state.visible && state.presence === 0) return;
       if (state.presence > 0 || settingsRef.current.proximity > 0 || root.contains(event.target as Node | null)) wake();
     };
     const onOut = (event: PointerEvent) => {
@@ -264,17 +265,21 @@ const SpotlightCard = ({
       wake();
     };
     const onScroll = () => {
+      if (!state.visible && state.presence === 0) return;
       if (pointer.active || state.presence > 0) wake();
     };
 
-    const observer = new IntersectionObserver(entries => {
-      state.visible = entries.some(entry => entry.isIntersecting);
-      if (state.visible) wake();
-    });
+    const observer = new IntersectionObserver(
+      entries => {
+        state.visible = entries.some(entry => entry.isIntersecting);
+        if (state.visible) wake();
+      },
+      { rootMargin: '100px 0px 100px 0px' }
+    );
     observer.observe(root);
-    window.addEventListener('pointermove', onMove);
-    window.addEventListener('pointerup', onUp);
-    window.addEventListener('pointercancel', onUp);
+    window.addEventListener('pointermove', onMove, { passive: true });
+    window.addEventListener('pointerup', onUp, { passive: true });
+    window.addEventListener('pointercancel', onUp, { passive: true });
     window.addEventListener('scroll', onScroll, { capture: true, passive: true });
     document.addEventListener('pointerout', onOut);
     root.addEventListener('pointerdown', onDown);

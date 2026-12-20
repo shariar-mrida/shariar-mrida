@@ -82,7 +82,7 @@ interface Pulse {
 const ARCS = 4;
 const PULSES = 3;
 const MARGIN = 64;
-const PIXEL_BUDGET = 3e6;
+const PIXEL_BUDGET = 1.5e6;
 const SURGE_SPEED = 560;
 const HALF_PI = Math.PI / 2;
 
@@ -563,7 +563,7 @@ const ElectricBorder = ({
       const height = Math.max(1, container.offsetHeight);
       const canvasWidth = width + MARGIN * 2;
       const canvasHeight = height + MARGIN * 2;
-      const ratio = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(PIXEL_BUDGET / (canvasWidth * canvasHeight)));
+      const ratio = Math.min(window.devicePixelRatio || 1, 1.25, Math.sqrt(PIXEL_BUDGET / (canvasWidth * canvasHeight)));
       const pixelWidth = Math.max(1, Math.round(canvasWidth * ratio));
       const pixelHeight = Math.max(1, Math.round(canvasHeight * ratio));
       if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
@@ -761,11 +761,13 @@ const ElectricBorder = ({
     };
 
     const onPointerMove = (event: PointerEvent) => {
+      if (!visible || !pageVisible) return;
       locate(event);
       if (pointer.near) wake();
     };
 
     const onPointerDown = (event: PointerEvent) => {
+      if (!visible || !pageVisible) return;
       locate(event);
       const s = settingsRef.current;
       if (!pointer.over || !s.interactive || !s.active || reduced) return;

@@ -548,12 +548,13 @@ const DotGrid = ({
       raf = requestAnimationFrame(frame);
     };
 
-    const locate = (event: PointerEvent): [number, number] => {
+    const syncBounds = () => {
       const rect = canvas.getBoundingClientRect();
       view.left = rect.left;
       view.top = rect.top;
-      return [event.clientX - rect.left, event.clientY - rect.top];
     };
+
+    const locate = (event: PointerEvent): [number, number] => [event.clientX - view.left, event.clientY - view.top];
 
     const onMove = (event: PointerEvent) => {
       if (!settingsRef.current.mouseInteraction) return;
@@ -602,9 +603,11 @@ const DotGrid = ({
     window.addEventListener('pointerdown', onDown, { passive: true });
     window.addEventListener('pointerout', onOut);
     window.addEventListener('blur', onLeave);
+    window.addEventListener('scroll', syncBounds, { passive: true });
 
     const resizeObserver = new ResizeObserver(() => {
       resize();
+      syncBounds();
       wake();
     });
     resizeObserver.observe(canvas);
@@ -626,6 +629,7 @@ const DotGrid = ({
     document.addEventListener('visibilitychange', onVisibility);
 
     resize();
+    syncBounds();
     wake();
 
     engineRef.current = {
@@ -648,6 +652,7 @@ const DotGrid = ({
       window.removeEventListener('pointerdown', onDown);
       window.removeEventListener('pointerout', onOut);
       window.removeEventListener('blur', onLeave);
+      window.removeEventListener('scroll', syncBounds);
       document.removeEventListener('visibilitychange', onVisibility);
       gl.deleteBuffer(cornerBuffer);
       gl.deleteBuffer(instanceBuffer);

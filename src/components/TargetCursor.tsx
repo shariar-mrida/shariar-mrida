@@ -339,10 +339,15 @@ const TargetCursor = ({
       wake();
     };
 
+    let scrollRaf = 0;
     const onScroll = () => {
-      if (!pointer.inside) return;
-      lockOn(findTarget(pointer.x, pointer.y));
-      wake();
+      if (!pointer.inside || scrollRaf) return;
+      scrollRaf = requestAnimationFrame(() => {
+        scrollRaf = 0;
+        if (!pointer.inside) return;
+        lockOn(findTarget(pointer.x, pointer.y));
+        wake();
+      });
     };
 
     window.addEventListener('pointermove', onPointerMove, { passive: true });
@@ -354,6 +359,7 @@ const TargetCursor = ({
 
     return () => {
       cancelAnimationFrame(raf);
+      cancelAnimationFrame(scrollRaf);
       wakeRef.current = null;
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerdown', onPointerDown);

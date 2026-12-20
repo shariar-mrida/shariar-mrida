@@ -622,7 +622,7 @@ const HalftoneReveal = ({
     const applyResize = () => {
       const width = Math.max(1, container.clientWidth);
       const height = Math.max(1, container.clientHeight);
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       state.width = width;
       state.height = height;
       state.dpr = dpr;
