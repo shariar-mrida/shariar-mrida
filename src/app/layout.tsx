@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Md. Shariar Islam Mrida — AI, Machine Learning, Deep Learning, Web & App Developer",
   description:
-    "Official portfolio of Md. Shariar Islam Mrida (Shariar Mrida), CSE student at North South University. AI Developer, Machine Learning & Deep Learning Engineer, Web & App Developer, Cloud & DevOps Builder, Embedded & Robotics Enthusiast, Founder of EpiderAI, Coordinator at InverseMe, Instructor at The Scientific Classroom (TSC), and NSU ACM Student Chapter leader.",
+    "Official portfolio of Md. Shariar Islam Mrida (Shariar Mrida), Computer Science & Engineering undergraduate at North South University. AI, Machine Learning & Deep Learning Engineer, Full-Stack Web & App Developer, Cloud & DevOps Engineer, Embedded & Robotics Builder, Founder of Pre-Seed Grant-backed EpiderAI, NSU Startups Next graduate (InverseMe), ML Instructor at The Scientific Classroom (TSC), and NSU ACM Student Chapter leader.",
   keywords: [
     "Md. Shariar Islam Mrida",
     "Shariar Mrida",
@@ -121,7 +121,7 @@ const personJsonLd = {
       email: "mailto:shariarmrida03@gmail.com",
       jobTitle: "AI, Machine Learning, Deep Learning, Web & App Developer | CSE Engineer",
       description:
-        "Computer Science & Engineering student at North South University, AI Developer, Machine Learning & Deep Learning Engineer, Web & App Developer, Cloud & DevOps builder, Robotics builder, Founder of EpiderAI, Coordinator at InverseMe, Instructor at The Scientific Classroom (TSC), and Sub-Executive & Coordinator at NSU ACM Student Chapter.",
+        "Computer Science & Engineering undergraduate at North South University (25% Merit Scholarship), AI, Machine Learning & Deep Learning Engineer, Full-Stack Web & App Developer, Cloud & DevOps Engineer, Embedded & Robotics Builder, Founder of Pre-Seed Grant-backed EpiderAI, Operations Coordinator at InverseMe (NSU Startups Next graduate), Machine Learning Instructor at The Scientific Classroom (TSC), and Sub-Executive & Coordinator at NSU ACM Student Chapter.",
       affiliation: [
         {
           "@type": "CollegeOrUniversity",

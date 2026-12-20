@@ -151,7 +151,7 @@ const LOGO =
 const LOGO_LINK =
   'absolute inset-0 grid place-items-center rounded-[inherit] text-[var(--pn-strong)] no-underline outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--pn-ring)]';
 const MARK =
-  'grid h-[var(--pn-mark)] w-[var(--pn-mark)] place-items-center [&_img]:block [&_img]:h-full [&_img]:w-full [&_img]:object-contain [&_svg]:block [&_svg]:h-full [&_svg]:w-full';
+  'flex h-full w-full items-center justify-center [&_img]:block [&_img]:h-[var(--pn-mark)] [&_img]:w-[var(--pn-mark)] [&_img]:object-contain [&_svg]:block [&_svg]:h-[var(--pn-mark)] [&_svg]:w-[var(--pn-mark)]';
 const BAR =
   'relative z-[1] box-border flex h-[var(--pn-h)] min-w-0 items-center rounded-full p-[var(--pn-pad)] group-data-[layout=joined]/nav:h-[var(--pn-inner)] group-data-[layout=joined]/nav:p-0';
 const TRACK = 'relative h-full';

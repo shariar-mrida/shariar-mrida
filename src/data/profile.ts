@@ -10,12 +10,12 @@ export const PROFILE = {
   location: "Dhaka, Bangladesh",
   statusLine: "CSE, NORTH SOUTH UNIVERSITY // FULL-STACK • ML • ROBOTICS",
   tagline:
-    "Building intelligent software, cloud-native systems, and autonomous hardware—from machine learning models and skincare AI startups to embedded robotics and developer communities.",
+    "Engineering intelligent software, cloud-native web platforms, and embedded robotic systems—bridging machine learning research, startup execution, and technical community leadership.",
   roles: [
     "Full-Stack & ML Engineer",
-    "Cloud & DevOps Architect",
+    "Cloud & DevOps Engineer",
     "Embedded & Robotics Builder",
-    "Startup Founder & Mentor",
+    "Startup Founder & Technical Mentor",
   ],
   avatar: asset("/assets/profileU.jpeg"),
   lanyardFront: asset("/assets/lanyard-front.png"),
@@ -215,29 +215,50 @@ export const HARDWARE_BUILDS = [
     name: "Sequential Circuits",
     status: "Completed",
     tag: "Digital Logic",
-    description: "Hardware-level state machines, counters, and clocked digital circuit implementations.",
+    description: "Designed and implemented clocked digital logic systems, including finite state machines and synchronous counters.",
   },
   {
     name: "Line Follower Robot",
     status: "Completed",
     tag: "Autonomous Bot",
-    description: "PID-tuned autonomous path-tracking robot powered by embedded microcontrollers and IR arrays.",
+    description: "Engineered a PID-controlled autonomous path-tracking robot using embedded microcontrollers and infrared sensor arrays.",
   },
   {
     name: "Robotic Hand",
     status: "In Progress",
     tag: "Mechatronics",
-    description: "Articulated multi-finger servo-driven robotic hand with precision actuation and sensor feedback.",
+    description: "Developing an articulated, servo-actuated multi-finger robotic hand with closed-loop sensor feedback.",
   },
   {
     name: "AI-Powered Drone",
     status: "In Progress",
     tag: "Edge AI • UAV",
-    description: "Autonomous quadcopter combining embedded flight control with onboard computer vision and intelligence.",
+    description: "Building an autonomous quadcopter integrating embedded flight control with onboard computer vision and edge AI.",
   },
 ];
 
-export const EXPERIENCES = [
+export interface ExperienceRole {
+  title: string;
+  dates: string;
+  points: string[];
+  link?: {
+    label: string;
+    href: string;
+  };
+}
+
+export interface ExperienceItem {
+  organization: string;
+  href?: string;
+  logo?: string;
+  period: string;
+  badge: string;
+  accent: string;
+  featured: boolean;
+  roles: ExperienceRole[];
+}
+
+export const EXPERIENCES: ExperienceItem[] = [
   {
     organization: "NSU ACM Student Chapter",
     href: "https://nsusc.acm.org/members/2421566/",
@@ -248,40 +269,49 @@ export const EXPERIENCES = [
     featured: true,
     roles: [
       {
-        title: "Sub-Executive, Team Provision (Logistics) & Coordinator, R&D and Web",
+        title: "Sub-Executive, Team Provision",
         dates: "2026 – Present",
         points: [
-          "Leading logistical, R&D, and web operations across chapter initiatives.",
+          "Leading chapter-wide logistics, resource provisioning, and operational execution for flagship technical events and initiatives.",
         ],
       },
       {
-        title: "Mentor of R&D Group & Senior Member, Team Provision",
+        title: "Coordinator, Research & Development (R&D)",
+        dates: "2026 – Present",
+        points: [
+          "Coordinating student research initiatives, technical workshops, and CSE academic mentorship programs.",
+        ],
+      },
+      {
+        title: "Coordinator, Web",
+        dates: "2026 – Present",
+        points: [
+          "Overseeing web architecture, development, and digital infrastructure—including building the latest official NSU ACM Student Chapter website.",
+        ],
+        link: {
+          label: "Latest Build • nsusc.acm.org",
+          href: "https://nsusc.acm.org/",
+        },
+      },
+      {
+        title: "Academic Mentor, Research & Development (R&D)",
         dates: "2025 – 2026",
         points: [
-          "Conducted academic sessions & coding workshops, developed CSE learning resources, contributed to Technovation's web, and supported chapter-wide event logistics.",
+          "Conducted academic review sessions and hands-on programming workshops while authoring structured CSE learning materials.",
         ],
       },
-    ],
-  },
-  {
-    organization: "EpiderAI",
-    period: "2025 – Present",
-    badge: "Founder • UIHP Incubator",
-    accent: "#ffffff",
-    featured: false,
-    roles: [
       {
-        title: "Founder",
-        dates: "2025",
+        title: "Senior Member, Team Provision",
+        dates: "2025 – 2026",
         points: [
-          "Founded a skincare tech startup focused on intelligent skin analysis and care.",
-          "Currently at the incubation stage under UIHP (Government Startup Incubator).",
+          "Contributed to Technovation's web platform and supported operational logistics for chapter-wide events.",
         ],
       },
     ],
   },
   {
     organization: "The Scientific Classroom - TSC",
+    logo: asset("/assets/TSC.jpeg"),
     period: "October 2026",
     badge: "Instructor",
     accent: "#ffffff",
@@ -291,7 +321,24 @@ export const EXPERIENCES = [
         title: "Machine Learning Instructor",
         dates: "October 2026",
         points: [
-          "Taught the course Step Into Machine Learning, introducing core machine learning concepts and practical workflows.",
+          "Instructed the \"Step Into Machine Learning\" course, guiding students through foundational machine learning concepts and practical end-to-end workflows.",
+        ],
+      },
+    ],
+  },
+  {
+    organization: "EpiderAI",
+    period: "2025 – Present",
+    badge: "Founder • Pre-Seed Grant • UIHP",
+    accent: "#ffffff",
+    featured: false,
+    roles: [
+      {
+        title: "Founder",
+        dates: "2025 – Present",
+        points: [
+          "Founded an AI-driven skincare technology startup focused on intelligent skin analysis and personalized care recommendations.",
+          "Awarded a Pre-Seed Grant and currently incubating under UIHP (Government Startup Incubator).",
         ],
       },
     ],
@@ -299,7 +346,7 @@ export const EXPERIENCES = [
   {
     organization: "InverseMe",
     period: "2025",
-    badge: "Coordinator • StartUPs Next",
+    badge: "Coordinator • NSU Startups Next",
     accent: "#ffffff",
     featured: false,
     roles: [
@@ -307,9 +354,31 @@ export const EXPERIENCES = [
         title: "Operations Coordinator",
         dates: "2025",
         points: [
-          "Coordinated operations for a mental health startup.",
-          "Selected as part of the 2025 cohort at StartUPs Next.",
+          "Coordinated core operations, planning, and execution for a mental health technology startup.",
+          "Graduated from NSU Startups Next as part of the 2025 cohort.",
         ],
+      },
+    ],
+  },
+  {
+    organization: "ZeroDevs",
+    href: "https://www.elevatesocialclubs.com/",
+    logo: asset("/assets/ZeroDevs.png"),
+    period: "2025",
+    badge: "Web Development",
+    accent: "#ffffff",
+    featured: false,
+    roles: [
+      {
+        title: "Web Developer — Elevate Social Clubs",
+        dates: "2025",
+        points: [
+          "Engineered my first production website, Elevate Social Clubs, under ZeroDevs—delivering a modern, responsive web platform.",
+        ],
+        link: {
+          label: "First Build • elevatesocialclubs.com",
+          href: "https://www.elevatesocialclubs.com/",
+        },
       },
     ],
   },
@@ -324,7 +393,7 @@ export const EXPERIENCES = [
         title: "HSC-Level ICT Instructor",
         dates: "2024",
         points: [
-          "Taught HSC-level ICT covering Computer Fundamentals, Number Systems, Computer Networking, HTML, and C Programming.",
+          "Instructed HSC-level Information & Communication Technology (ICT), covering Computer Fundamentals, Number Systems, Networking, HTML, and C Programming.",
         ],
       },
     ],
@@ -346,6 +415,7 @@ export const EDUCATION = [
     degree: "Higher Secondary Certificate (Science)",
     period: "2021 – 2023",
     highlight: "Science Division",
+    logo: asset("/assets/UHSC.png"),
     accent: "#ffffff",
     featured: false,
   },
@@ -354,6 +424,7 @@ export const EDUCATION = [
     degree: "Secondary School Certificate (Science)",
     period: "2019 – 2021",
     highlight: "Science Division",
+    logo: asset("/assets/UHSC.png"),
     accent: "#ffffff",
     featured: false,
   },

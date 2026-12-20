@@ -37,7 +37,6 @@ import BlurText from '@/components/BlurText';
 import PixelCard from '@/components/PixelCard';
 import FuzzyText from '@/components/FuzzyText';
 import ClickSpark from '@/components/ClickSpark';
-import TextPressure from '@/components/TextPressure';
 import AnimatedContent from '@/components/AnimatedContent';
 import ScrollReveal from '@/components/ScrollReveal';
 import ScrambledText from '@/components/ScrambledText';
@@ -76,9 +75,9 @@ function ContactSignalForm() {
   const handleContactSubmit = (value: string) => {
     const trimmed = value.trim();
     if (!trimmed) return;
-    const subject = encodeURIComponent('Collaboration Inquiry — Shariar Mrida Profile');
+    const subject = encodeURIComponent('Portfolio Inquiry — Md. Shariar Islam Mrida');
     const body = encodeURIComponent(
-      `Hi Shariar,\n\n${trimmed}\n\nSent from your interactive portfolio website.`
+      `Hi Shariar,\n\n${trimmed}\n\nSent via your portfolio website.`
     );
     window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
     setContactFeedback(
@@ -93,8 +92,8 @@ function ContactSignalForm() {
         value={contactInput}
         onChange={setContactInput}
         onSubmit={handleContactSubmit}
-        placeholder="Drop your email or idea..."
-        buttonText="Send Signal"
+        placeholder="Enter your email or inquiry..."
+        buttonText="Send Message"
         type="text"
         ariaLabel="Send a message to Md. Shariar Islam Mrida"
         theme="dark"
@@ -266,7 +265,7 @@ export default function HomePage() {
           <PillNav
             className="pointer-events-auto"
             logo={
-              <span className="inline-flex items-center font-[family-name:var(--font-mono)] text-xs font-extrabold tracking-tight text-white">
+              <span className="inline-flex items-center justify-center font-[family-name:var(--font-mono)] text-[10px] font-extrabold tracking-tight leading-none text-white">
                 MSIM
               </span>
             }
@@ -482,7 +481,7 @@ export default function HomePage() {
                     data-cursor-label="EXPLORE"
                   >
                     <Rocket className="w-4 h-4 text-white" />
-                    <span>Explore Ventures</span>
+                    <span>View Experience</span>
                   </StarBorder>
                 </Magnet>
 
@@ -525,7 +524,7 @@ export default function HomePage() {
                 <div className="flex flex-wrap gap-4 text-xs sm:text-sm text-zinc-300 font-[family-name:var(--font-mono)]">
                   <span className="inline-flex items-center gap-2">
                     <GraduationCap className="w-4 h-4 text-white" />
-                    CSE, North South University
+                    B.S. in CSE, North South University
                   </span>
                 </div>
 
@@ -605,8 +604,8 @@ export default function HomePage() {
             {[
               { value: 25, suffix: '%', label: 'NSU Merit Scholarship' },
               { value: 40, suffix: '+', label: 'Technologies & Tools' },
-              { value: 5, suffix: '+', label: 'Ventures & Leadership' },
-              { value: 4, suffix: '', label: 'Robotics & HW Builds' },
+              { value: 6, suffix: '', label: 'Leadership & Ventures' },
+              { value: 4, suffix: '', label: 'Hardware & Robotics Builds' },
             ].map((metric) => (
               <PixelCard
                 key={metric.label}
@@ -761,10 +760,10 @@ export default function HomePage() {
                       className="text-zinc-300 text-base sm:text-lg leading-relaxed"
                     >
                       I&apos;m {PROFILE.name}, a Computer Science &amp; Engineering undergraduate at
-                      North South University (25% Merit Scholarship). I operate at the intersection of
-                      Full-Stack Engineering, Machine Learning, Cloud/DevOps, and Embedded
-                      Robotics—translating research into shipped products, community workshops, and
-                      startups like EpiderAI.
+                      North South University (25% Merit Scholarship recipient). I work at the
+                      intersection of Full-Stack Web Engineering, Machine Learning, Cloud/DevOps,
+                      and Embedded Robotics—turning technical research into production software,
+                      educational workshops, and grant-backed startups like EpiderAI.
                     </ScrambledText>
                   </div>
 
@@ -1052,15 +1051,27 @@ export default function HomePage() {
               />
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-              {EXPERIENCES.map((exp) => {
-                const card = (
-                  <SpotlightCard
-                    spotlightColor="rgba(255, 255, 255, 0.16)"
-                    borderGlow={0.85}
-                    intensity={0.2}
-                    theme="dark"
-                    className="cursor-target p-5 sm:p-7 border border-white/10 flex flex-col gap-5 h-full"
+            <ElectricBorder
+              color="#ffffff"
+              glowColor="#d4d4d8"
+              speed={0.85}
+              chaos={0.45}
+              borderRadius={24}
+              active={!!visibleSections.experience}
+              interactive
+              theme="dark"
+            >
+              <SpotlightCard
+                spotlightColor="rgba(255, 255, 255, 0.16)"
+                borderGlow={0.85}
+                intensity={0.2}
+                theme="dark"
+                className="cursor-target p-5 sm:p-8 border border-white/10 divide-y divide-white/10"
+              >
+                {EXPERIENCES.map((exp, idx) => (
+                  <div
+                    key={exp.organization}
+                    className={`flex flex-col gap-5 ${idx === 0 ? 'pb-7' : idx === EXPERIENCES.length - 1 ? 'pt-7' : 'py-7'}`}
                   >
                     <div className="flex flex-wrap items-start justify-between gap-3 sm:gap-4">
                       <div className="flex items-center gap-3 sm:gap-4 min-w-0">
@@ -1121,34 +1132,25 @@ export default function HomePage() {
                               </li>
                             ))}
                           </ul>
+                          {role.link && (
+                            <a
+                              href={role.link.href}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="cursor-target mt-1 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 font-[family-name:var(--font-mono)] text-xs text-zinc-200 hover:border-white hover:bg-white hover:text-black transition-colors"
+                              data-cursor-label="LIVE SITE"
+                            >
+                              <span>{role.link.label}</span>
+                              <ArrowUpRight className="w-3.5 h-3.5" />
+                            </a>
+                          )}
                         </div>
                       ))}
                     </div>
-                  </SpotlightCard>
-                );
-
-                if (exp.featured) {
-                  return (
-                    <div key={exp.organization} className="md:col-span-2">
-                      <ElectricBorder
-                        color="#ffffff"
-                        glowColor="#d4d4d8"
-                        speed={0.85}
-                        chaos={0.45}
-                        borderRadius={24}
-                        active={!!visibleSections.experience}
-                        interactive
-                        theme="dark"
-                      >
-                        {card}
-                      </ElectricBorder>
-                    </div>
-                  );
-                }
-
-                return <div key={exp.organization}>{card}</div>;
-              })}
-            </div>
+                  </div>
+                ))}
+              </SpotlightCard>
+            </ElectricBorder>
           </div>
         </section>
 
@@ -1257,24 +1259,6 @@ export default function HomePage() {
                 return <div key={`${edu.institution}-${edu.period}`}>{card}</div>;
               })}
             </div>
-          </div>
-        </section>
-
-        {/* ==================== INTERACTIVE TEXTPRESSURE SHOWCASE ==================== */}
-        <section className="py-8 sm:py-12 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto">
-          <div className="w-full h-[80px] sm:h-[140px] md:h-[200px] flex items-center justify-center overflow-hidden">
-            <TextPressure
-              text="SHARIAR MRIDA"
-              flex
-              width
-              weight
-              italic
-              textColor="#ffffff"
-              pressureColor="#a1a1aa"
-              idle="wave"
-              clickRipple
-              minFontSize={20}
-            />
           </div>
         </section>
 
@@ -1533,7 +1517,7 @@ export default function HomePage() {
                   />
 
                   <ShinyText
-                    text="Open for ML research, full-stack systems, cloud infrastructure, robotics collaborations, and startup ventures."
+                    text="Open to machine learning research, full-stack engineering roles, cloud infrastructure, robotics collaborations, and startup ventures."
                     color="#a1a1aa"
                     shineColor="#ffffff"
                     speed={3.2}
