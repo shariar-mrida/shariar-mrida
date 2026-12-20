@@ -420,7 +420,7 @@ export default function HomePage() {
                     )}
                     <DecryptedText
                       text={segment}
-                      animateOn="both"
+                      animateOn="inViewHover"
                       sequential
                       revealDirection="start"
                       speed={28}

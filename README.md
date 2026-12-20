@@ -106,61 +106,85 @@
         &nbsp;<img src="https://img.shields.io/badge/2025_--_Present-0EA5E9?style=flat-square" alt="2025 - Present" />
         <img src="https://img.shields.io/badge/Leadership-1E3A8A?style=flat-square" alt="Leadership" />
         <br/><br/>
-        <b>Sub-Executive, Team Provision (Logistics) &amp; Coordinator, R&amp;D and Web</b> <i>(2026 – Present)</i>
+        <b>Sub-Executive, Team Provision</b> <i>(2026 – Present)</i>
         <ul>
-          <li>Leading logistical, R&amp;D, and web operations across chapter initiatives.</li>
+          <li>Leading chapter-wide logistics, resource provisioning, and operational execution for flagship technical events and initiatives.</li>
         </ul>
-        <b>Mentor of R&amp;D Group &amp; Senior Member, Team Provision</b> <i>(2025 – 2026)</i>
+        <b>Coordinator, Research &amp; Development (R&amp;D)</b> <i>(2026 – Present)</i>
         <ul>
-          <li>Conducted academic sessions &amp; coding workshops, developed CSE learning resources, contributed to Technovation's web, and supported chapter-wide event logistics.</li>
+          <li>Coordinating student research initiatives, technical workshops, and CSE academic mentorship programs.</li>
+        </ul>
+        <b>Coordinator, Web</b> <i>(2026 – Present)</i>
+        <ul>
+          <li>Overseeing web architecture, development, and digital infrastructure—including building the latest official chapter website (<a href="https://nsusc.acm.org/"><b>nsusc.acm.org</b></a>).</li>
+        </ul>
+        <b>Academic Mentor, Research &amp; Development (R&amp;D)</b> <i>(2025 – 2026)</i>
+        <ul>
+          <li>Conducted academic review sessions and hands-on programming workshops while authoring structured CSE learning materials.</li>
+        </ul>
+        <b>Senior Member, Team Provision</b> <i>(2025 – 2026)</i>
+        <ul>
+          <li>Contributed to Technovation's web platform and supported operational logistics for chapter-wide events.</li>
         </ul>
       </td>
     </tr>
     <tr>
       <td width="50%" valign="top">
-        <img src="https://img.icons8.com/fluency/48/artificial-intelligence.png" width="32" height="32" align="left" alt="Machine Learning Instructor" />
+        <img src="./public/assets/TSC.jpeg" width="38" height="38" align="left" alt="The Scientific Classroom - TSC" />
         &nbsp;<b>The Scientific Classroom - TSC</b><br/>
         &nbsp;<img src="https://img.shields.io/badge/Instructor-0F766E?style=flat-square" alt="Instructor" />
         <img src="https://img.shields.io/badge/October_2026-0EA5E9?style=flat-square" alt="October 2026" />
         <br/><br/>
         <ul>
-          <li>Taught the course <b>Step Into Machine Learning</b>, introducing core machine learning concepts and practical workflows.</li>
+          <li>Instructed the <b>"Step Into Machine Learning"</b> course, guiding students through foundational machine learning concepts and practical end-to-end workflows.</li>
         </ul>
       </td>
       <td width="50%" valign="top">
-        <img src="https://img.icons8.com/fluency/48/rocket.png" width="32" height="32" align="left" alt="Startup" />
+        <img src="https://img.icons8.com/fluency/48/rocket.png" width="32" height="32" align="left" alt="EpiderAI" />
         &nbsp;<b>EpiderAI</b><br/>
         &nbsp;<img src="https://img.shields.io/badge/Founder-7C3AED?style=flat-square" alt="Founder" />
-        <img src="https://img.shields.io/badge/2025-334155?style=flat-square" alt="2025" />
+        <img src="https://img.shields.io/badge/Pre--Seed_Grant-10B981?style=flat-square" alt="Pre-Seed Grant" />
         <img src="https://img.shields.io/badge/UIHP_Incubator-059669?style=flat-square" alt="UIHP Incubator" />
         <br/><br/>
         <ul>
-          <li>Founded a skincare tech startup focused on intelligent skin analysis and care.</li>
-          <li>Currently at the incubation stage under <b>UIHP</b> (Government Startup Incubator).</li>
+          <li>Founded an AI-driven skincare technology startup focused on intelligent skin analysis and personalized care recommendations.</li>
+          <li>Awarded a <b>Pre-Seed Grant</b> and currently incubating under <b>UIHP</b> (Government Startup Incubator).</li>
         </ul>
       </td>
     </tr>
     <tr>
       <td width="50%" valign="top">
-        <img src="https://img.icons8.com/fluency/48/brain.png" width="32" height="32" align="left" alt="Mental Health" />
+        <img src="https://img.icons8.com/fluency/48/brain.png" width="32" height="32" align="left" alt="InverseMe" />
         &nbsp;<b>InverseMe</b><br/>
         &nbsp;<img src="https://img.shields.io/badge/Coordinator-0284C7?style=flat-square" alt="Coordinator" />
         <img src="https://img.shields.io/badge/2025-334155?style=flat-square" alt="2025" />
-        <img src="https://img.shields.io/badge/StartUPs_Next-4F46E5?style=flat-square" alt="StartUPs Next" />
+        <img src="https://img.shields.io/badge/NSU_Startups_Next-4F46E5?style=flat-square" alt="NSU Startups Next" />
         <br/><br/>
         <ul>
-          <li>Coordinated operations for a mental health startup.</li>
-          <li>Selected as part of the 2025 cohort at <b>StartUPs Next</b>.</li>
+          <li>Coordinated core operations, planning, and execution for a mental health technology startup.</li>
+          <li>Graduated from <b>NSU Startups Next</b> as part of the 2025 cohort.</li>
         </ul>
       </td>
       <td width="50%" valign="top">
-        <img src="https://img.icons8.com/fluency/48/training.png" width="32" height="32" align="left" alt="Instructor" />
+        <a href="https://www.elevatesocialclubs.com/"><img src="./public/assets/ZeroDevs.png" width="38" height="38" align="left" alt="ZeroDevs" /></a>
+        &nbsp;<a href="https://www.elevatesocialclubs.com/"><b>ZeroDevs</b></a><br/>
+        &nbsp;<img src="https://img.shields.io/badge/Web_Developer-0F766E?style=flat-square" alt="Web Developer" />
+        <img src="https://img.shields.io/badge/2025-334155?style=flat-square" alt="2025" />
+        <br/><br/>
+        <ul>
+          <li>Engineered my first production website, <a href="https://www.elevatesocialclubs.com/"><b>Elevate Social Clubs</b></a>, under ZeroDevs—delivering a modern, responsive web platform.</li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="2" valign="top">
+        <img src="https://img.icons8.com/fluency/48/training.png" width="32" height="32" align="left" alt="Smart Study Academy" />
         &nbsp;<b>Smart Study Academy</b><br/>
         &nbsp;<img src="https://img.shields.io/badge/ICT_Instructor-0F766E?style=flat-square" alt="ICT Instructor" />
         <img src="https://img.shields.io/badge/2024-334155?style=flat-square" alt="2024" />
         <br/><br/>
         <ul>
-          <li>Taught HSC-level ICT covering Computer Fundamentals, Number Systems, Computer Networking, HTML, and C Programming.</li>
+          <li>Instructed HSC-level Information &amp; Communication Technology (ICT), covering Computer Fundamentals, Number Systems, Networking, HTML, and C Programming.</li>
         </ul>
       </td>
     </tr>
@@ -186,14 +210,14 @@
     </tr>
     <tr>
       <td width="50%" align="center">
-        <img src="https://img.icons8.com/fluency/48/school.png" width="32" height="32" alt="College" /><br/>
+        <img src="./public/assets/UHSC.png" width="44" height="44" alt="Uttara High School and College" /><br/>
         <b>Higher Secondary Certificate</b><br/>
         <sub>Uttara High School and College</sub><br/><br/>
         <img src="https://img.shields.io/badge/2021_--_2023-334155?style=flat-square" alt="2021 - 2023" />
         <img src="https://img.shields.io/badge/Science-1D4ED8?style=flat-square" alt="Science" />
       </td>
       <td width="50%" align="center">
-        <img src="https://img.icons8.com/fluency/48/school.png" width="32" height="32" alt="School" /><br/>
+        <img src="./public/assets/UHSC.png" width="44" height="44" alt="Uttara High School and College" /><br/>
         <b>Secondary School Certificate</b><br/>
         <sub>Uttara High School and College</sub><br/><br/>
         <img src="https://img.shields.io/badge/2019_--_2021-334155?style=flat-square" alt="2019 - 2021" />
