@@ -397,18 +397,39 @@ export default function HomePage() {
           <div className="relative z-30 pointer-events-none max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             {/* Left Identity Column */}
             <div className="lg:col-span-7 flex flex-col gap-5 sm:gap-6 min-w-0">
-              <div className="inline-flex items-center gap-2 sm:gap-2.5 self-start max-w-full rounded-full border border-white/15 bg-white/[0.04] backdrop-blur-md px-3 sm:px-4 py-1.5">
-                <span className="h-2 w-2 shrink-0 rounded-full bg-white animate-pulse" />
-                <DecryptedText
-                  text={PROFILE.statusLine}
-                  animateOn="view"
-                  sequential
-                  revealDirection="start"
-                  speed={32}
-                  scrambleColor="#ffffff"
-                  className="font-[family-name:var(--font-mono)] text-[10px] sm:text-xs tracking-[0.1em] sm:tracking-[0.16em] text-zinc-200 leading-snug"
-                />
-              </div>
+              <StarBorder
+                as="a"
+                href="#about"
+                color="#d4d4d8"
+                trailColor="#52525b"
+                duration={4.4}
+                radius={999}
+                hover="brighten"
+                theme="dark"
+                backgroundColor="#0a0a0a"
+                className="cursor-target pointer-events-auto self-start max-w-full flex-wrap text-sm font-semibold"
+                data-cursor-label="PROFILE"
+              >
+                {PROFILE.statusLine.split(' • ').map((segment, idx) => (
+                  <span key={segment} className="inline-flex items-center gap-2">
+                    {idx > 0 && (
+                      <span className="relative flex h-1.5 w-1.5 shrink-0">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-70" />
+                        <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-white" />
+                      </span>
+                    )}
+                    <DecryptedText
+                      text={segment}
+                      animateOn="both"
+                      sequential
+                      revealDirection="start"
+                      speed={28}
+                      scrambleColor="#ffffff"
+                      className="text-sm font-semibold text-white"
+                    />
+                  </span>
+                ))}
+              </StarBorder>
 
               {/* Semantic H1 for Search Engine Indexing (TechText renders on Canvas) */}
               <h1 className="sr-only">
@@ -1133,16 +1154,37 @@ export default function HomePage() {
                             ))}
                           </ul>
                           {role.link && (
-                            <a
-                              href={role.link.href}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="cursor-target mt-1 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 font-[family-name:var(--font-mono)] text-xs text-zinc-200 hover:border-white hover:bg-white hover:text-black transition-colors"
-                              data-cursor-label="LIVE SITE"
-                            >
-                              <span>{role.link.label}</span>
-                              <ArrowUpRight className="w-3.5 h-3.5" />
-                            </a>
+                            <div className="pt-2">
+                              <Magnet padding={40} magnetStrength={3} scale={1.03}>
+                                <StarBorder
+                                  as="a"
+                                  href={role.link.href}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  color="#ffffff"
+                                  trailColor="#a1a1aa"
+                                  duration={3.4}
+                                  radius={999}
+                                  sparkle
+                                  hover="lap"
+                                  theme="dark"
+                                  backgroundColor="#0c0c0c"
+                                  className="cursor-target px-4 py-2 text-xs sm:text-sm font-semibold"
+                                  data-cursor-label="VISIT LIVE"
+                                >
+                                  <span className="h-2 w-2 rounded-full bg-white animate-pulse shrink-0" />
+                                  <ShinyText
+                                    text={role.link.label}
+                                    color="#d4d4d8"
+                                    shineColor="#ffffff"
+                                    speed={2.4}
+                                    glow={0.35}
+                                    className="font-[family-name:var(--font-mono)] tracking-wide"
+                                  />
+                                  <ArrowUpRight className="w-4 h-4 text-white shrink-0" />
+                                </StarBorder>
+                              </Magnet>
+                            </div>
                           )}
                         </div>
                       ))}
@@ -1192,73 +1234,62 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-              {EDUCATION.map((edu) => {
-                const card = (
-                  <SpotlightCard
-                    spotlightColor="rgba(255, 255, 255, 0.16)"
-                    borderGlow={0.85}
-                    intensity={0.2}
-                    theme="dark"
-                    className="cursor-target p-5 sm:p-7 border border-white/10 flex flex-col justify-between gap-5 h-full"
+            <ElectricBorder
+              color="#ffffff"
+              glowColor="#d4d4d8"
+              speed={0.8}
+              chaos={0.4}
+              borderRadius={24}
+              active={!!visibleSections.education}
+              interactive
+              theme="dark"
+            >
+              <SpotlightCard
+                spotlightColor="rgba(255, 255, 255, 0.16)"
+                borderGlow={0.85}
+                intensity={0.2}
+                theme="dark"
+                className="cursor-target p-5 sm:p-8 border border-white/10 divide-y divide-white/10"
+              >
+                {EDUCATION.map((edu, idx) => (
+                  <div
+                    key={`${edu.institution}-${edu.period}`}
+                    className={`flex flex-wrap items-center justify-between gap-4 ${idx === 0 ? 'pb-7' : idx === EDUCATION.length - 1 ? 'pt-7' : 'py-7'}`}
                   >
-                    <div className="flex flex-wrap items-center justify-between gap-4">
-                      <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
-                        {edu.logo ? (
-                          <div className="h-13 w-13 sm:h-16 sm:w-16 rounded-2xl bg-white p-2 flex items-center justify-center shrink-0">
-                            <img
-                              src={edu.logo}
-                              alt={edu.institution}
-                              className="h-full w-full object-contain"
-                            />
-                          </div>
-                        ) : (
-                          <div className="h-12 w-12 sm:h-14 sm:w-14 rounded-2xl flex items-center justify-center border border-white/15 bg-white/[0.06] text-white shrink-0">
-                            <GraduationCap className="w-6 h-6 sm:w-7 sm:h-7" />
-                          </div>
-                        )}
-                        <div className="min-w-0">
-                          <h3 className="text-lg sm:text-2xl font-bold text-white leading-snug">
-                            {edu.institution}
-                          </h3>
-                          <p className="text-xs sm:text-base text-zinc-300 mt-0.5">{edu.degree}</p>
+                    <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+                      {edu.logo ? (
+                        <div className="h-13 w-13 sm:h-16 sm:w-16 rounded-2xl bg-white p-2 flex items-center justify-center shrink-0">
+                          <img
+                            src={edu.logo}
+                            alt={edu.institution}
+                            className="h-full w-full object-contain"
+                          />
                         </div>
-                      </div>
-
-                      <div className="flex flex-wrap gap-2 font-[family-name:var(--font-mono)] text-xs">
-                        <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-zinc-200">
-                          {edu.period}
-                        </span>
-                        <span className="rounded-full px-3 py-1 font-semibold bg-white text-black">
-                          {edu.highlight}
-                        </span>
+                      ) : (
+                        <div className="h-12 w-12 sm:h-14 sm:w-14 rounded-2xl flex items-center justify-center border border-white/15 bg-white/[0.06] text-white shrink-0">
+                          <GraduationCap className="w-6 h-6 sm:w-7 sm:h-7" />
+                        </div>
+                      )}
+                      <div className="min-w-0">
+                        <h3 className="text-lg sm:text-2xl font-bold text-white leading-snug">
+                          {edu.institution}
+                        </h3>
+                        <p className="text-xs sm:text-base text-zinc-300 mt-0.5">{edu.degree}</p>
                       </div>
                     </div>
-                  </SpotlightCard>
-                );
 
-                if (edu.featured) {
-                  return (
-                    <div key={`${edu.institution}-${edu.period}`} className="md:col-span-2">
-                      <ElectricBorder
-                        color="#ffffff"
-                        glowColor="#d4d4d8"
-                        speed={0.8}
-                        chaos={0.4}
-                        borderRadius={24}
-                        active={!!visibleSections.education}
-                        interactive
-                        theme="dark"
-                      >
-                        {card}
-                      </ElectricBorder>
+                    <div className="flex flex-wrap gap-2 font-[family-name:var(--font-mono)] text-xs">
+                      <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-zinc-200">
+                        {edu.period}
+                      </span>
+                      <span className="rounded-full px-3 py-1 font-semibold bg-white text-black">
+                        {edu.highlight}
+                      </span>
                     </div>
-                  );
-                }
-
-                return <div key={`${edu.institution}-${edu.period}`}>{card}</div>;
-              })}
-            </div>
+                  </div>
+                ))}
+              </SpotlightCard>
+            </ElectricBorder>
           </div>
         </section>
 

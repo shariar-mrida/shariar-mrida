@@ -8,7 +8,7 @@ export const PROFILE = {
   handle: "@shariar-mrida",
   email: "shariarmrida03@gmail.com",
   location: "Dhaka, Bangladesh",
-  statusLine: "CSE, NORTH SOUTH UNIVERSITY // FULL-STACK • ML • ROBOTICS",
+  statusLine: "Software Developer • AI & Cloud Engineer • Robotics • Founder",
   tagline:
     "Engineering intelligent software, cloud-native web platforms, and embedded robotic systems—bridging machine learning research, startup execution, and technical community leadership.",
   roles: [
